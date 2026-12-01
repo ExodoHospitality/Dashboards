@@ -494,7 +494,7 @@ window.KAYAO_DATA = /*KAYAO_DATA*/;
   const CAT_C = { Food: "var(--indigo)", Bar: "var(--amber)", Supply: "var(--stone)", Cleaning: "var(--mist)" };
   const SUBS = ["Cocktails & liquor", "Beer", "Wine", "Non-alcoholic"];
   const SUB_C = { "Cocktails & liquor": "var(--liquor)", Beer: "var(--beer)", Wine: "var(--wine)", "Non-alcoholic": "var(--na)" };
-  const DRINK_SALES = ["Cocktails & liquor", "Beer", "Wine", "Non-alcoholic"];
+  const DRINK_SALES = ["Cocktails & liquor", "Beer", "Wine", "Non-alcoholic", "Bar (not split)"];
   const product = i => sum(CATS.map(c => D.categories[c][i]));
   const hasSales = i => (D.sales.Food || [])[i] > 0;
   const foodSales = i => (D.sales.Food || [])[i] || 0;
