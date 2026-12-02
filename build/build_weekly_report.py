@@ -37,8 +37,7 @@ LOCATIONS = [
      "food": "Matilda Food", "bar": "Matilda Bar", "button": "Matilda", "link_test": "TEST_Matilda_index.html", "link_final": "Matilda/index.html"},
     {"key": "ayayay",  "sheet": "Ayayay Mexican Eatery", "name": "Ayayay Mexican Eatery", "matilda": False,
      "food": "Ayayay Food",  "bar": "Ayayay Bar",  "button": "Ayayay",  "link_test": "TEST_Ayayay_index.html",  "link_final": "Ayayay/index.html"},
-    # ChaChin: button only until its tab exists in the sales log - then put the tab name in "sheet"
-    {"key": "chachin", "sheet": None,                    "name": "ChaChin",               "matilda": False,
+    {"key": "chachin", "sheet": "ChaChin",               "name": "ChaChin",               "matilda": False,
      "food": "ChaChin Food", "bar": "ChaChin Bar", "button": "ChaChin", "link_test": "TEST_ChaChin_index.html", "link_final": "ChaChin/index.html"},
 ]
 # ============================================================================
@@ -329,7 +328,8 @@ def main():
                                  'monthly': rollup_months(weekly, cfg['matilda']), 'detail': detail}
     if not locations: sys.exit("No location tabs could be read.")
 
-    built_through = max(l['weekly'][-1]['end'] for l in locations.values())
+    _ends = [w['end'] for l in locations.values() for w in l['weekly'] if w['net_sales'] is not None]
+    built_through = max(_ends) if _ends else max(l['weekly'][-1]['end'] for l in locations.values())
     sheet_map = [{'key': c['key'], 'sheet': c['sheet'], 'name': c['name'], 'matilda': c['matilda'],
                   'food': c['food'], 'bar': c['bar']} for c in LOCATIONS if c['sheet']]
     buttons = '\n'.join(
