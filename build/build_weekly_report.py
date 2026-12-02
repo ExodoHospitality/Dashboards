@@ -37,6 +37,9 @@ LOCATIONS = [
      "food": "Matilda Food", "bar": "Matilda Bar", "button": "Matilda", "link_test": "TEST_Matilda_index.html", "link_final": "Matilda/index.html"},
     {"key": "ayayay",  "sheet": "Ayayay Mexican Eatery", "name": "Ayayay Mexican Eatery", "matilda": False,
      "food": "Ayayay Food",  "bar": "Ayayay Bar",  "button": "Ayayay",  "link_test": "TEST_Ayayay_index.html",  "link_final": "Ayayay/index.html"},
+    # ChaChin: button only until its tab exists in the sales log - then put the tab name in "sheet"
+    {"key": "chachin", "sheet": None,                    "name": "ChaChin",               "matilda": False,
+     "food": "ChaChin Food", "bar": "ChaChin Bar", "button": "ChaChin", "link_test": "TEST_ChaChin_index.html", "link_final": "ChaChin/index.html"},
 ]
 # ============================================================================
 
@@ -307,6 +310,7 @@ def main():
     wb_f = openpyxl.load_workbook(xlsx, data_only=False)  # formulas
     checks, locations = [], {}
     for cfg in LOCATIONS:
+        if not cfg['sheet']: continue   # button only, no sales tab yet
         ws = find_sheet(wb_v, cfg['sheet'])
         if ws is None:
             checks.append(f"Tab \"{cfg['sheet']}\" not found in the workbook - {cfg['name']} left out."); continue
@@ -327,7 +331,7 @@ def main():
 
     built_through = max(l['weekly'][-1]['end'] for l in locations.values())
     sheet_map = [{'key': c['key'], 'sheet': c['sheet'], 'name': c['name'], 'matilda': c['matilda'],
-                  'food': c['food'], 'bar': c['bar']} for c in LOCATIONS]
+                  'food': c['food'], 'bar': c['bar']} for c in LOCATIONS if c['sheet']]
     buttons = '\n'.join(
         f'        <a class="invoice-btn" href="{c["link_test" if link_mode=="test" else "link_final"]}">{c["button"]} →</a>'
         for c in LOCATIONS)
