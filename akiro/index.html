@@ -217,17 +217,12 @@ details.more{border-top:1px solid var(--rule);margin-top:12px}
 details.more summary{cursor:pointer;padding:12px 0 10px;font-weight:500;list-style-position:inside}
 details.more .table-wrap{margin-bottom:6px}
 
-/* watch */
-.watch-group{margin-bottom:26px}
-.watch-group h2{font-size:18px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
-.watch-group h2 .dot{width:10px;height:10px;border-radius:50%}
-.watch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.w{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--rule);border-radius:var(--r);padding:12px 14px}
-.w[data-tag="Price"]{border-left-color:var(--amber)}
-.w[data-tag="Billing"]{border-left-color:var(--stamp)}
-.w[data-tag="Open"]{border-left-color:var(--indigo)}
-.w .t{font-weight:700}
-.w p{font-size:14px;color:var(--muted);margin-top:3px}
+/* credits */
+.cr-st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.cr-st.processed{background:var(--moss-soft);color:var(--moss)}
+.cr-st.pending{background:var(--warn-soft);color:var(--warn)}
+.cr-stage{font-size:12.5px;color:var(--muted);margin-top:2px}
+tr.note td .cr-note{font-size:14px;color:var(--muted);max-width:80ch}
 
 /* drawer */
 .drawer{border:none;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(560px,100vw);max-width:100vw;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
@@ -297,7 +292,7 @@ details.more .table-wrap{margin-bottom:6px}
       <a href="#owed" data-view="owed">Owed <span class="pill" id="tab-owed"></span></a>
       <a href="#invoices" data-view="invoices">Invoices</a>
       <a href="#vendors" data-view="vendors">Vendors</a>
-      <a href="#watch" data-view="watch">Watch list <span class="pill soft" id="tab-watch"></span></a>
+      <a href="#credits" data-view="credits">Credits <span class="pill soft" id="tab-credits"></span></a>
     </div>
   </nav>
 </header>
@@ -427,11 +422,19 @@ details.more .table-wrap{margin-bottom:6px}
     <div class="table-wrap" id="vend-table"></div>
   </section>
 
-  <!-- WATCH -->
-  <section class="view" id="view-watch" aria-labelledby="h-watch" hidden>
-    <div class="view-head"><h1 id="h-watch">Watch list</h1></div>
-    <div class="chips" id="watch-chips" role="group" aria-label="Filter by status" style="margin-bottom:16px"></div>
-    <div id="watch-list"></div>
+  <!-- CREDITS -->
+  <section class="view" id="view-credits" aria-labelledby="h-credits" hidden>
+    <div class="view-head">
+      <h1 id="h-credits">Credit control</h1>
+      <button class="btn" type="button" id="cr-csv">Download CSV</button>
+    </div>
+    <div class="kpis" id="cr-kpis"></div>
+    <div class="filters">
+      <div class="chips" id="cr-chips" role="group" aria-label="Filter by status"></div>
+      <label class="field"><span>Vendor</span><select id="cr-vendor"></select></label>
+    </div>
+    <div class="table-wrap" id="cr-table"></div>
+    <p class="hint" style="margin-top:10px">Processed = the vendor already took the credit off a payment. Pending = issued but not applied yet, or still to ask the vendor for. Click a row to read what happened. This list is for control only; it does not change purchases, ratios or what is owed. Source: Credits sheet of the workbook.</p>
   </section>
 </main>
 
@@ -453,8 +456,8 @@ details.more .table-wrap{margin-bottom:6px}
 // Generated from Akiro_Purchases_and_Ratios.xlsx - do not edit by hand.
 window.AKIRO_DATA = {
  "location": "Akiro Chicago",
- "asOf": "2026-12-14",
- "updated": "Dec 14, 2026 1:31 PM",
+ "asOf": "2026-12-21",
+ "updated": "Dec 21, 2026 12:15 PM",
  "weeks": [
   {
    "id": "A1",
@@ -625,7 +628,7 @@ window.AKIRO_DATA = {
    "endIso": "2026-12-06",
    "month": "December",
    "entered": true,
-   "invoices": 24
+   "invoices": 25
   },
   {
    "id": "D2",
@@ -634,7 +637,7 @@ window.AKIRO_DATA = {
    "endIso": "2026-12-13",
    "month": "December",
    "entered": true,
-   "invoices": 29
+   "invoices": 32
   },
   {
    "id": "D3",
@@ -642,8 +645,8 @@ window.AKIRO_DATA = {
    "end": "12/20",
    "endIso": "2026-12-20",
    "month": "December",
-   "entered": false,
-   "invoices": 0
+   "entered": true,
+   "invoices": 20
   },
   {
    "id": "D4",
@@ -721,9 +724,9 @@ window.AKIRO_DATA = {
    12484.26,
    9117.75,
    8819.89,
-   10281.49,
-   12632.17,
-   0.0,
+   10428.25,
+   12740.32,
+   10895.75,
    0.0,
    0.0
   ],
@@ -746,9 +749,9 @@ window.AKIRO_DATA = {
    3237.83,
    2651.93,
    1218.81,
-   2491.83,
-   2773.13,
-   0.0,
+   2803.58,
+   2931.8,
+   1645.0,
    0.0,
    0.0
   ],
@@ -771,9 +774,9 @@ window.AKIRO_DATA = {
    361.42,
    190.34,
    216.7,
-   0.0,
-   350.81,
-   0.0,
+   76.09,
+   438.5,
+   367.53,
    0.0,
    0.0
   ],
@@ -796,9 +799,9 @@ window.AKIRO_DATA = {
    126.9,
    93.29,
    63.45,
-   0.0,
+   66.86,
    29.59,
-   0.0,
+   63.45,
    0.0,
    0.0
   ]
@@ -823,9 +826,9 @@ window.AKIRO_DATA = {
    866.78,
    1417.6,
    66.99,
-   766.74,
-   525.6,
-   0.0,
+   842.23,
+   662.58,
+   459.99,
    0.0,
    0.0
   ],
@@ -875,7 +878,7 @@ window.AKIRO_DATA = {
    314.0,
    132.0,
    1104.96,
-   0.0,
+   376.0,
    0.0,
    0.0
   ],
@@ -900,7 +903,7 @@ window.AKIRO_DATA = {
    370.02,
    794.04,
    460.02,
-   0.0,
+   623.04,
    0.0,
    0.0
   ],
@@ -923,9 +926,9 @@ window.AKIRO_DATA = {
    299.23,
    383.33,
    0.0,
-   0.0,
-   247.55,
-   0.0,
+   236.26,
+   269.24,
+   185.97,
    0.0,
    0.0
   ]
@@ -949,9 +952,9 @@ window.AKIRO_DATA = {
   324.82,
   325.32,
   134.61,
-  222.71,
-  405.82,
-  0.0,
+  269.44,
+  480.07,
+  176.4,
   0.0,
   0.0
  ],
@@ -979,7 +982,7 @@ window.AKIRO_DATA = {
     4942.22,
     5771.79,
     7605.95,
-    0.0,
+    5762.15,
     0.0,
     0.0
    ]
@@ -1007,35 +1010,7 @@ window.AKIRO_DATA = {
     227.88,
     2034.51,
     1322.81,
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "name": "Maverick",
-   "weeks": [
-    0.0,
-    1480.21,
-    687.0,
-    1284.0,
-    1883.04,
-    1117.02,
-    870.54,
-    715.0,
-    1315.98,
-    1568.02,
-    633.0,
-    1199.04,
-    2141.77,
-    1258.02,
-    0.0,
-    1853.02,
-    851.0,
-    684.02,
-    926.04,
-    1564.98,
-    0.0,
+    1441.76,
     0.0,
     0.0
    ]
@@ -1063,7 +1038,35 @@ window.AKIRO_DATA = {
     1814.77,
     0.0,
     964.43,
+    1567.82,
     0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Maverick",
+   "weeks": [
+    0.0,
+    1480.21,
+    687.0,
+    1284.0,
+    1883.04,
+    1117.02,
+    870.54,
+    715.0,
+    1315.98,
+    1568.02,
+    633.0,
+    1199.04,
+    2141.77,
+    1258.02,
+    0.0,
+    1853.02,
+    851.0,
+    684.02,
+    926.04,
+    1564.98,
+    1230.04,
     0.0,
     0.0
    ]
@@ -1091,7 +1094,7 @@ window.AKIRO_DATA = {
     750.0,
     900.0,
     300.0,
-    0.0,
+    450.0,
     0.0,
     0.0
    ]
@@ -1117,9 +1120,37 @@ window.AKIRO_DATA = {
     283.31,
     1055.79,
     0.0,
+    601.46,
+    643.46,
+    279.86,
     0.0,
-    288.95,
+    0.0
+   ]
+  },
+  {
+   "name": "Seafood Merchants",
+   "weeks": [
     0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    694.8,
+    853.28,
+    694.8,
+    949.05,
+    942.45,
+    864.3,
+    791.12,
+    864.3,
+    789.43,
+    1097.8,
+    1174.05,
     0.0,
     0.0
    ]
@@ -1153,34 +1184,6 @@ window.AKIRO_DATA = {
    ]
   },
   {
-   "name": "Seafood Merchants",
-   "weeks": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    694.8,
-    853.28,
-    694.8,
-    949.05,
-    942.45,
-    864.3,
-    791.12,
-    864.3,
-    789.43,
-    1097.8,
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
    "name": "Regalis",
    "weeks": [
     0.0,
@@ -1203,7 +1206,7 @@ window.AKIRO_DATA = {
     280.0,
     420.0,
     420.0,
-    0.0,
+    420.0,
     0.0,
     0.0
    ]
@@ -1231,7 +1234,7 @@ window.AKIRO_DATA = {
     196.16,
     214.98,
     958.75,
-    0.0,
+    484.05,
     0.0,
     0.0
    ]
@@ -1287,7 +1290,7 @@ window.AKIRO_DATA = {
     0.0,
     162.0,
     162.0,
-    0.0,
+    162.0,
     0.0,
     0.0
    ]
@@ -1681,7 +1684,7 @@ window.AKIRO_DATA = {
    37473.5,
    45968.49,
    46028.24,
-   0.0,
+   47019.02,
    0.0,
    0.0
   ],
@@ -1831,7 +1834,7 @@ window.AKIRO_DATA = {
    9580.0,
    12197.51,
    12238.0,
-   0.0,
+   12417.01,
    0.0,
    0.0
   ],
@@ -1856,7 +1859,7 @@ window.AKIRO_DATA = {
    47053.5,
    58166.0,
    58266.24,
-   0.0,
+   59436.03,
    0.0,
    0.0
   ]
@@ -7058,9 +7061,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-09",
+   "paidKey": 202612,
    "due": "2026-12-10",
    "note": "Net 30, payment method Fintech - due 12/10/2026. Sales order SO1723787. Tax = $8.86 Chicago + Cook gallonage ($1.71 + $3.99 + $1.14 + $2.02). 4 CS + 15 BTL"
   },
@@ -7075,9 +7078,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-09",
+   "paidKey": 202612,
    "due": "2026-12-10",
    "note": "Net 30, payment method Fintech - due 12/10/2026. Sales order SO1724142. Tax = $2.48 Chicago + Cook gallonage. 1 CS + 8 BTL"
   },
@@ -7160,9 +7163,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-10",
+   "paidKey": 202612,
    "due": "2026-12-11",
    "note": "Fintech 30 - due 12/11/2026. Night bill, DUPLICATE copy, 2 pages. Fees = $13.00 delivery charge. Tax = $14.40 Cook County + $15.46 Chicago excise. Gross $805.50 less $101.50 discounts. 4 CS + 1 BTL"
   },
@@ -7313,9 +7316,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-11",
+   "paidKey": 202612,
    "due": "2026-12-13",
    "note": "Net 30 - due 12/13/2026. Fees = $10.00 fuel surcharge. Tax = $12.31 City & County spirits tax on 2.3772 GAL (correct for 12 bottles). Signed for on delivery"
   },
@@ -7347,9 +7350,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-11",
+   "paidKey": 202612,
    "due": "2026-12-13",
    "note": "Net 30, payment method Fintech - due 12/13/2026. Sales order SO1725619. Tax = $2.96 Chicago + Cook gallonage. 2 CS"
   },
@@ -7366,7 +7369,7 @@ window.AKIRO_DATA = {
    "otherAmount": 0,
    "status": "paid",
    "paidOn": "2026-11-30",
-   "paidKey": 202611,
+   "paidKey": 202612,
    "due": "2026-11-28",
    "note": "15 Days - Net - due 11/28/2026. Regalis vehicle, route Chi Downtown. No freight or tax"
   },
@@ -7602,9 +7605,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-03",
+   "paidKey": 202612,
    "due": "2026-12-03",
    "note": "15 Days - Net - due 12/03/2026. Customer #4787, Regalis vehicle, route Chi Downtown. No freight or tax. On the Regalis statement of 11/20"
   },
@@ -7789,9 +7792,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-16",
+   "paidKey": 202612,
    "due": "2026-12-07",
    "note": "ACH PULL - STMT - NET 14 - due 12/07/2026. Order 194561. Fees = $8.00 fuel surcharge. 13 LB"
   },
@@ -7942,9 +7945,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-10",
+   "paidKey": 202612,
    "due": "2026-12-10",
    "note": "15 Days - Net - due 12/10/2026. Customer #4787, Regalis vehicle, route Chi Downtown. No freight or tax"
   },
@@ -7976,9 +7979,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-08",
+   "paidKey": 202612,
    "due": "2026-12-04",
    "note": "NET CASH 7 DAYS ACH - due 12/04/2026. Invoice 11/27, shipped 11/28 (PO **SATURDAY**). Account 6752. Fees = $7.95 fuel surcharge. Cash-discounted price: $242.90 if paid by anything other than check, ACH or wire. 1 box, 12.00 LB"
   },
@@ -7993,9 +7996,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-07",
+   "paidKey": 202612,
    "due": "2026-11-27",
    "note": "COD - due 11/27/2026. Wholesail invoice PDF, downloaded 11/30 showing 'Past due 3d' and balance $1,633.52. Fees = $6.50 delivery fuel charge"
   },
@@ -8010,9 +8013,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-16",
+   "paidKey": 202612,
    "due": "2026-12-11",
    "note": "ACH PULL - STMT - NET 14 - due 12/11/2026. Order 194935, taken 11/25. Fees = $8.00 fuel surcharge. 21 LB"
   },
@@ -8061,9 +8064,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-08",
+   "paidKey": 202612,
    "due": "2026-12-07",
    "note": "NET CASH 7 DAYS ACH - due 12/07/2026. Invoice 11/30, shipped 12/01. Fees = $7.95 fuel surcharge. Cash-discounted price: $1,365.74 if paid by anything other than check, ACH or wire. Dated Mon 11/30 = week D1 (December) by the calendar rule"
   },
@@ -8078,9 +8081,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-07",
+   "paidKey": 202612,
    "due": "2026-11-30",
    "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order taken 11/29. Order 277248, 377.48 LB. Dated Mon 11/30 = week D1 (December) by the calendar rule"
   },
@@ -8095,9 +8098,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-15",
+   "paidKey": 202612,
    "due": "2026-12-15",
    "note": "15 Days - Net - due 12/15/2026. Customer #4787, Regalis vehicle, route Chi Downtown. No freight or tax. Sent twice in this batch. Dated Mon 11/30 = week D1 (December) by the calendar rule"
   },
@@ -8129,9 +8132,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-07",
+   "paidKey": 202612,
    "due": "2026-12-07",
    "note": "Net 7 - payment due by 12/07/2026. Order 11453 of 11/29. Fees = $2.50 freight/misc charge. No tax. Dated Mon 11/30 = week D1 (December) by the calendar rule"
   },
@@ -8146,9 +8149,9 @@ window.AKIRO_DATA = {
    "chargedTo": "Fons Empanadas",
    "paidBack": 0.0,
    "otherAmount": 1268.51,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-15",
+   "paidKey": 202612,
    "due": "2026-12-30",
    "note": "CHARGED TO FONS EMPANADAS: $1,268.51 owed back to Akiro - not in Akiro's purchases. NET 30 DAYS - remit by 12/30/2026. Bill To AKIRO PNTO, account 81753568, order 864329, vendor-ship invoice. No fuel surcharge. Tax $12.56 (1.00%). 15 pieces, 174 LB | CHARGED TO FONS EMPANADAS - same item and rule as 766357, 1036776 and 1488992 (owner 11/16/2026): not counted in Akiro purchases or ratios, still owed to US Foods. Dated Mon 11/30 = week D1 by the calendar rule"
   },
@@ -8180,9 +8183,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-08",
+   "paidKey": 202612,
    "due": "2026-12-08",
    "note": "NET CASH 7 DAYS ACH - due 12/08/2026. Will call (picked up) - no fuel surcharge. Account 6752. Cash-discounted price: $267.99 if paid by anything other than check, ACH or wire. 1 box, 21.70 LB"
   },
@@ -8214,9 +8217,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-02",
+   "paidKey": 202612,
    "due": null,
    "note": "Terms FINTECH - receipt shows payment type 'Charge' to the Fintech account, no payment date yet. Account XY015 AKIRO CHICAGO LLC. Fees = $10.00 fuel charge. Tax = $9.58 Chicago + $2.98 Cook County. 15 CS, 33.0 GAL"
   },
@@ -8231,9 +8234,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-07",
+   "paidKey": 202612,
    "due": "2026-12-01",
    "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order 277736, 48 LB"
   },
@@ -8384,9 +8387,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-04",
+   "paidKey": 202612,
    "due": "2026-12-03",
    "note": "Fintech - due on the invoice date, 12/03/2026 (as before). Account HS409 AKIRO CHICAGO LLC. Fees = $10.00 service charge. Tax = $3.92 Chicago ONP + $1.22 Cook County. 6 cases. No payment evidence yet"
   },
@@ -8401,9 +8404,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-03",
    "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order taken 12/02. Order 278124, 132.91 LB"
   },
@@ -8442,6 +8445,23 @@ window.AKIRO_DATA = {
    "note": "Fintech 30 - due 01/04/2027 (printed). Bill To AKIRO CHICAGO, LLC. From the invoice report (summary copy, printed # 05809342): one 'Summary Level Adjustments' amount of $11.82, not split. Entered as liquor tax (matches the gallons); no delivery charge on it. 12 bottles"
   },
   {
+   "vendor": "US Foods",
+   "number": "1702660",
+   "date": "2026-12-03",
+   "week": "D1",
+   "product": 601.46,
+   "fees": 46.73,
+   "total": 648.19,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "paid",
+   "paidOn": "2026-12-15",
+   "paidKey": 202612,
+   "due": "2027-01-02",
+   "note": "NET 30 DAYS - remit by 01/02/2027. Bill To AKIRO PNTO, account 81753568, order 865837, ordered 12/02. Fees = $11.00 fuel surcharge + $3.60 Chicago bottled water tax. Tax $32.13. 3 pages, 18 pieces, 429.18 LB. Key drop. Received 12/16/2026, after the D1 batch"
+  },
+  {
    "vendor": "Allen Brothers",
    "number": "357434 (Wabash)",
    "date": "2026-12-04",
@@ -8452,9 +8472,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
+   "status": "paid",
    "paidOn": null,
-   "paidKey": 0,
+   "paidKey": 202612,
    "due": "2026-12-11",
    "note": "NET CASH 7 DAYS ACH - due 12/11/2026. Wabash Seafood c/o Allen Brothers, account 303655 - first Wabash invoice since 328841 (10/08). Fees = $7.95 fuel surcharge. Cash-discounted price: $478.20 if paid by anything other than check, ACH or wire. 1 box, 18.26 LB"
   },
@@ -8503,9 +8523,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-07",
+   "paidKey": 202612,
    "due": "2026-12-11",
    "note": "Net 7 - payment due by 12/11/2026. Order 11760 of 12/03. Fees = $2.50 freight/misc charge. No tax"
   },
@@ -8520,9 +8540,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-05",
    "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order taken 12/04. Order 278539, 135.91 LB"
   },
@@ -8588,9 +8608,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-07",
    "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order taken 12/06. Order 278838, 374.445 LB, 2 pages. Printed note: 'WASABI KIZAMI CHOPPED OUT' (not shipped, came on 307069)"
   },
@@ -8639,9 +8659,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-07",
+   "paidKey": 202612,
    "due": "2026-12-14",
    "note": "Net 7 - payable on or before 12/14/2026. Customer 958245 AKIRO CHICAGO LLC. Manifest 1446858. Fees = $10.00 fuel surcharge. Tax $22.79 ($5.51 film 24 IN + $6.39 film 12 IN + $5.28 liners + $5.19 tissue + $0.42 fuel). 2 pages, 10 cases. Cardamom and pink peppercorn printed OUT - they came drop-ship on 924750998"
   },
@@ -8673,9 +8693,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-08",
    "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order taken 12/07. Order 279080, 35.27 LB"
   },
@@ -8724,9 +8744,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-09",
    "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order taken 12/08. Order 279373, 69.28 LB"
   },
@@ -8746,6 +8766,23 @@ window.AKIRO_DATA = {
    "paidKey": 0,
    "due": "2027-01-08",
    "note": "CHARGED TO CHACHIN: $1,656.87 owed back to Akiro - not in Akiro's purchases. Fintech 30 - due 01/08/2027 (printed). Sold To AKIRO, 546 N Wells St, account 64817. 3 pages. Fees = $13.00 standard delivery charge. Tax $90.62 = Cook County $43.71 + Chicago $46.91. 81 bottles (13 cases + 3 bottles). Gross $2,532.09 less discounts $408.00 | PART CHARGED TO CHACHIN (owner log 12/14/2026): Dobel silver 24 btl, Dobel anejo 1, High West 12, Haiken 18, Luxardo 2, Aspen 12 = 69 bottles, $1,656.87 of product on the invoice (the log says $1,485.87 because it shows 1 case of Dobel as free; the invoice bills it $171.00). Roku and Toki ($363.60), the delivery charge and all the tax stay with Akiro"
+  },
+  {
+   "vendor": "Sysco",
+   "number": "924741710",
+   "date": "2026-12-09",
+   "week": "D2",
+   "product": 303.14,
+   "fees": 22.0,
+   "total": 325.14,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
+   "due": "2026-12-16",
+   "note": "Net 7 - payable on or before 12/16/2026. Customer 958245 AKIRO CHICAGO LLC. Manifest 1447316, order 6396626. Fees = $10.00 fuel surcharge + $12.00 Chicago bottled water fee. WHOLE INVOICE REFUSED at delivery - credited by 924746097 (12/11) except the $10.00 fuel surcharge; the same order was delivered the next day on 924744041. Received 12/16/2026"
   },
   {
    "vendor": "True World",
@@ -8775,9 +8812,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-15",
+   "paidKey": 202612,
    "due": "2027-01-08",
    "note": "NET 30 DAYS - due 01/08/2027. Bill To AKIRO PNTO, account 81753568, order 869294, ordered 12/08. Fees = $11.00 fuel surcharge + $35.00 'PRONTO UNDER MIN' small-order charge. Tax $21.92. Printed total is 'an estimate at time of shipping'. 2 pages, 8 pieces. Sent twice in this upload"
   },
@@ -8809,9 +8846,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-11",
+   "paidKey": 202612,
    "due": "2026-12-10",
    "note": "Fintech - due on the invoice date, 12/10/2026 (as before). Account HS409 AKIRO CHICAGO LLC. Receipt Thu 12/10/2026 2:49 PM, payment type 'Charge'. Fees = $10.00 service charge. Tax = $6.53 Chicago ONP + $2.03 Cook County. 10 cases. No payment evidence yet"
   },
@@ -8877,9 +8914,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-18",
    "note": "Net 7 - payable on or before 12/18/2026. Customer 958245 AKIRO CHICAGO LLC. Digital invoice, delivery 12/10 (invoice number printed as 124C0476Z, like 124B7643Z in August). Fees = $8.25 freight charge. Tax $3.88 ($3.04 mop heads + $0.84 freight)"
   },
@@ -8894,11 +8931,28 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-17",
    "note": "Net 7 - payable on or before 12/17/2026. Customer 958245 AKIRO CHICAGO LLC. Manifest 1447519. Fees = $10.00 fuel surcharge + $12.00 Chicago bottled water fee (6 CS x $2.00). No tax printed. 10 cases"
+  },
+  {
+   "vendor": "US Foods",
+   "number": "1973167",
+   "date": "2026-12-10",
+   "week": "D2",
+   "product": 354.51,
+   "fees": 64.25,
+   "total": 418.76,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "paid",
+   "paidOn": "2026-12-15",
+   "paidKey": 202612,
+   "due": "2027-01-09",
+   "note": "NET 30 DAYS - remit by 01/09/2027. Bill To AKIRO PNTO, account 81753568, order 869939, ordered 12/09 - one day after 1923067, which also paid $46.00 of charges. Fees = $11.00 fuel surcharge + $35.00 'PRONTO UNDER MIN' small-order charge. Tax $18.25. 3 pages, 9 pieces. Received 12/16/2026, after the D2 batch"
   },
   {
    "vendor": "Acorvina",
@@ -8933,6 +8987,23 @@ window.AKIRO_DATA = {
    "paidKey": 0,
    "due": "2026-12-25",
    "note": "Net 14 - due 12/25/2026. P.O. SO-05123. Fees = $30.00 delivery service charge. No tax"
+  },
+  {
+   "vendor": "Sysco",
+   "number": "924746097",
+   "date": "2026-12-11",
+   "week": "D2",
+   "product": -303.14,
+   "fees": -12.0,
+   "total": -315.14,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
+   "due": null,
+   "note": "CREDIT MEMO 12/11/2026 - 'WHOLE INVOICE REFUSED', reference 924741710 of 12/09/26. Product -$303.14, bottled water fee -$12.00. The $10.00 fuel surcharge of 924741710 was NOT credited. Applied on SyscoPay 261214-VdTpsgNY (12/14). Received 12/16/2026"
   },
   {
    "vendor": "Big Apple Finer Foods",
@@ -8979,9 +9050,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-12",
    "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order taken 12/11. Order 279955, 56.48 LB"
   },
@@ -8996,9 +9067,9 @@ window.AKIRO_DATA = {
    "chargedTo": null,
    "paidBack": 0,
    "otherAmount": 0,
-   "status": "open",
-   "paidOn": null,
-   "paidKey": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
    "due": "2026-12-19",
    "note": "Net 7 - payable on or before 12/19/2026. Customer 958245 AKIRO CHICAGO LLC. Drop-ship (P.O. 32289940, shipper invoice 742402870), delivery copy. No fuel charge or tax. The two spices that were OUT on 924736519"
   },
@@ -9035,1316 +9106,524 @@ window.AKIRO_DATA = {
    "paidKey": 202612,
    "due": null,
    "note": "Paid - MasterCard credit *0554 at the register, 711 W Jackson (approval 733997) - a card not seen before. Date 12/13/2026 from the upload label; the photo cuts off before the date and sequence number. Fees = $0.30 checkout bag tax (2 bags). Tax $1.17"
+  },
+  {
+   "vendor": "Allen Brothers",
+   "number": "363126",
+   "date": "2026-12-14",
+   "week": "D3",
+   "product": 431.11,
+   "fees": 7.95,
+   "total": 439.06,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-21",
+   "note": "NET CASH 7 DAYS ACH - due 12/21/2026. Invoice 12/14, shipped 12/15. Account 6752. Fees = $7.95 fuel surcharge. Cash-discounted price: $452.23 if paid by anything other than check, ACH or wire. 2 boxes, 28.95 LB"
+  },
+  {
+   "vendor": "Big Apple Finer Foods",
+   "number": "737299",
+   "date": "2026-12-14",
+   "week": "D3",
+   "product": 284.6,
+   "fees": 0.0,
+   "total": 284.6,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2027-01-13",
+   "note": "Net 30 - due 01/13/2027. Customer 5476. No fees or tax"
+  },
+  {
+   "vendor": "Martinez",
+   "number": "308273",
+   "date": "2026-12-14",
+   "week": "D3",
+   "product": 653.16,
+   "fees": 6.5,
+   "total": 659.66,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-14",
+   "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Wholesail portal shows 'Due Dec 14, 2026 - Past due 7d' on 12/21 = not paid yet"
+  },
+  {
+   "vendor": "Regalis",
+   "number": "434125",
+   "date": "2026-12-14",
+   "week": "D3",
+   "product": 420.0,
+   "fees": 0.0,
+   "total": 420.0,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-29",
+   "note": "15 Days - Net - due 12/29/2026. Customer # 4787 Akiro Chicago. No freight, no tax. The same photo was uploaded twice - entered once"
+  },
+  {
+   "vendor": "Seafood Merchants",
+   "number": "607182",
+   "date": "2026-12-14",
+   "week": "D3",
+   "product": 626.1,
+   "fees": 8.0,
+   "total": 634.1,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-28",
+   "note": "ACH PULL - STMT - NET 14 - due 12/28/2026. Order 197270, taken 12/14. Fees = $8.00 fuel surcharge. 48 LB. Signed on delivery"
+  },
+  {
+   "vendor": "Sysco",
+   "number": "924753993",
+   "date": "2026-12-14",
+   "week": "D3",
+   "product": 1004.35,
+   "fees": 39.26,
+   "total": 1043.61,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "paid",
+   "paidOn": "2026-12-14",
+   "paidKey": 202612,
+   "due": "2026-12-21",
+   "note": "Net 7 - payable on or before 12/21/2026. Customer 958245 AKIRO CHICAGO LLC. Manifest 1448066, order 6408113. Fees = $10.00 fuel surcharge. Tax $29.26 ($7.51 + $7.08 + $9.11 gloves, $5.27 liners, $0.29 fuel). 2 pages, 16 cases. First invoice of week D3; received 12/16/2026"
+  },
+  {
+   "vendor": "True World",
+   "number": "9904",
+   "date": "2026-12-14",
+   "week": "D3",
+   "product": 150.0,
+   "fees": 2.5,
+   "total": 152.5,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-21",
+   "note": "Net 7 - payment due by 12/21/2026. Order 12208 (12/13). Fees = $2.50 freight or misc charge. No tax"
+  },
+  {
+   "vendor": "Martinez",
+   "number": "308545",
+   "date": "2026-12-15",
+   "week": "D3",
+   "product": 2982.59,
+   "fees": 6.5,
+   "total": 2989.09,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-15",
+   "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order 280551, taken 12/14. 220.13 LB"
+  },
+  {
+   "vendor": "US Foods",
+   "number": "2162456",
+   "date": "2026-12-15",
+   "week": "D3",
+   "product": 183.02,
+   "fees": 2.75,
+   "total": 185.77,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2027-01-14",
+   "note": "NET 30 DAYS - remit by 01/14/2027. Bill To AKIRO PNTO, account 81753568. Vendor-ship invoice (FedEx), order 869295, ordered 12/08, shipped 12/11. Tax $2.75 (1.50%). No fees. 29.89 LB"
+  },
+  {
+   "vendor": "Allen Brothers",
+   "number": "364474",
+   "date": "2026-12-16",
+   "week": "D3",
+   "product": 1010.65,
+   "fees": 7.95,
+   "total": 1018.6,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-23",
+   "note": "NET CASH 7 DAYS ACH - due 12/23/2026. Invoice 12/16, shipped 12/17 (the photo label says 12/17). Account 6752. Fees = $7.95 fuel surcharge. Cash-discounted price: $1,049.16 if paid by anything other than check, ACH or wire. 2 boxes, 16.15 LB"
+  },
+  {
+   "vendor": "Big Apple Finer Foods",
+   "number": "737367",
+   "date": "2026-12-16",
+   "week": "D3",
+   "product": 199.45,
+   "fees": 0.0,
+   "total": 199.45,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2027-01-15",
+   "note": "Net 30 - due 01/15/2027. Customer 5476. No fees or tax"
+  },
+  {
+   "vendor": "True World",
+   "number": "10070",
+   "date": "2026-12-16",
+   "week": "D3",
+   "product": 300.0,
+   "fees": 2.5,
+   "total": 302.5,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-23",
+   "note": "Net 7 - payment due by 12/23/2026. Order 12409 (12/15). Fees = $2.50 freight or misc charge. No tax. Printed note: 'ariake nori was delayed again so sent black grade nori'"
+  },
+  {
+   "vendor": "US Foods",
+   "number": "2212671",
+   "date": "2026-12-16",
+   "week": "D3",
+   "product": 48.42,
+   "fees": 0.73,
+   "total": 49.15,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2027-01-15",
+   "note": "NET 30 DAYS - remit by 01/15/2027. Bill To AKIRO PNTO, account 81753568. Vendor-ship invoice (FedEx), order 869296, ordered 12/08, shipped 12/12. Tax $0.73 (1.50%). No fees. FedEx tracking 545866317719. Same item and amount as 2212673 - two separate orders"
+  },
+  {
+   "vendor": "US Foods",
+   "number": "2212673",
+   "date": "2026-12-16",
+   "week": "D3",
+   "product": 48.42,
+   "fees": 0.73,
+   "total": 49.15,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2027-01-15",
+   "note": "NET 30 DAYS - remit by 01/15/2027. Bill To AKIRO PNTO, account 81753568. Vendor-ship invoice (FedEx), order 869940, ordered 12/09, shipped 12/12. Tax $0.73 (1.50%). No fees. FedEx tracking 545866317752. Same item and amount as 2212671 - two separate orders"
+  },
+  {
+   "vendor": "Martinez",
+   "number": "309174",
+   "date": "2026-12-17",
+   "week": "D3",
+   "product": 632.41,
+   "fees": 6.5,
+   "total": 638.91,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-17",
+   "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order 281174, taken 12/16. 75.914 LB. Shipped quantities circled by hand"
+  },
+  {
+   "vendor": "Sysco",
+   "number": "924760134",
+   "date": "2026-12-17",
+   "week": "D3",
+   "product": 563.47,
+   "fees": 25.52,
+   "total": 588.99,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-24",
+   "note": "Net 7 - payable on or before 12/24/2026. Customer 958245 AKIRO CHICAGO LLC. Manifest 1448711, orders 6417622 / 6417612. Fees = $10.00 fuel surcharge + $6.00 Chicago bottled water fee. Tax $9.52 ($2.86 towels, $6.49 wipes, $0.17 fuel). 12 cases"
+  },
+  {
+   "vendor": "Martinez",
+   "number": "309571",
+   "date": "2026-12-18",
+   "week": "D3",
+   "product": 1493.99,
+   "fees": 6.5,
+   "total": 1500.49,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2026-12-18",
+   "note": "COD - due on delivery. Fees = $6.50 delivery fuel charge. Order 281431, taken 12/17. 113.53 LB. Printed note: CHIVES OUT"
+  },
+  {
+   "vendor": "Maverick",
+   "number": "INV1805357",
+   "date": "2026-12-18",
+   "week": "D3",
+   "product": 1230.04,
+   "fees": 22.2,
+   "total": 1252.24,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2027-01-17",
+   "note": "Net 30 (Fintech) - due 01/17/2027. Ship To AKIRO, 546 N Wells St, cust 986955089, SO1737565. Tax $22.20 = Chicago $1.57 + $3.47 + $7.43, Cook $1.05 + $1.75 + $6.93. 46 bottles (5 cases + 16 bottles)"
+  },
+  {
+   "vendor": "Seafood Merchants",
+   "number": "607737",
+   "date": "2026-12-18",
+   "week": "D3",
+   "product": 547.95,
+   "fees": 8.0,
+   "total": 555.95,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2027-01-01",
+   "note": "ACH PULL - STMT - NET 14 - due 01/01/2027. Order 197866, taken 12/17. Fees = $8.00 fuel surcharge. 21 LB. Same total as 605023 and 606820 ($555.95) - a different invoice, not a duplicate"
+  },
+  {
+   "vendor": "Acorvina",
+   "number": "2317",
+   "date": "2026-12-19",
+   "week": "D3",
+   "product": 162.0,
+   "fees": 22.31,
+   "total": 184.31,
+   "chargedTo": null,
+   "paidBack": 0,
+   "otherAmount": 0,
+   "status": "open",
+   "paidOn": null,
+   "paidKey": 0,
+   "due": "2027-01-18",
+   "note": "Net 30 - due 01/18/2027. Bill To AKIRO CHICAGO, LLC. Fees = $10.00 fuel surcharge. Tax $12.31 city & county spirits tax (2.3772 gal). Signed for on delivery. Same order as 2291 of 12/11"
   }
  ],
- "watch": [
-  {
-   "tag": "Open",
-   "title": "ChaChin took part of two D2 alcohol invoices - $2,496.87",
-   "body": "CHACHIN (12/14/2026): owner's transfer log - 12/08 Maverick INV1800685: Majas 12, Tablas Creek 12, Sakura bitters 12, J Bouchon 12 = $840.00. 12/09 Southern Glazer's 2590359: Dobel silver 4 cases, Dobel anejo 1 btl, High West 2 cases, Haiken 3 cases, Luxardo 2 btl, Aspen 2 cases. Those lines now say Charge to = ChaChin and are out of Akiro's purchases and ratios. OPEN POINT: the log values the Southern Glazer's items at $1,485.87 with one Dobel case FREE (buy 3, get 1); the invoice bills that case at $171.00 (promo price $28.50/btl), so by the invoice ChaChin owes $1,656.87 for them. Entered at the invoice amount: ChaChin owes $840.00 + $1,656.87 = $2,496.87 for D2, product only (liquor tax and delivery stay with Akiro on a part-invoice). With the three D1 invoices ($3,392.87) ChaChin owes Akiro $5,889.74. D2 bar is now $2,773.13 = 22.7%.",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Week D2 - 9 more invoices entered (29 in total)",
-   "body": "D2 (12/14/2026): second upload = 9 invoices, $3,747.27 (Sysco 4, Maverick, US Foods, True World, Seafood Merchants, Whole Foods). US Foods 1923067 came twice (ME-photos_26 and _27) - entered once. D2 is now 29 invoices, $18,688.39.",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Open",
-   "title": "US Foods 1923067 - $46 of charges on $289 of product",
-   "body": "US FOODS (12/14/2026): 1923067 (12/09) carries $11.00 fuel + $35.00 'PRONTO UNDER MIN' again (same $35 as 1219834 on 11/19). Sodas, towels and chives could ride on a larger order.",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Open",
-   "title": "True World sent black nori instead of Ariake",
-   "body": "TRUE WORLD (12/14/2026): 9668 (12/09) note says the Ariake nori did not come in this week, so 2 CS of black-grade NOR7220A ($150/CS) were sent in place of NOR7720 ($375/CS).",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Open",
-   "title": "D2 sales entered from typed totals",
-   "body": "SALES (12/14/2026): D2 (12/07-12/13) net sales from the owner's table: Food $46,028.24, Bar $12,238.00, total $58,266.24 (gross $60,066.49 less discounts $1,800.25; voids $746.00 not included). Bar is one total, so it sits on 'Open Drink (not allocated)' like N4 and D1 - send the ProductMix file to split it. D2 food 25.0%, bar 25.9%.",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Week D2 (12/07-12/13) entered - 20 invoices",
-   "body": "D2 (12/14/2026): 20 invoices entered from 20 files, all billed to Akiro / 546 N Wells. No Sysco, US Foods, True World, Chicago Beverage, Nice Ice or D'Fruta invoices in this upload - send them if there were deliveries.",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Open",
-   "title": "Big Apple 736970 - 5.63 buckets of soy sauce?",
-   "body": "BIG APPLE (12/14/2026): invoice 736970 (12/07) prints quantity 5.63 x GF soy sauce bucket at $135.95 = $765.40. Buckets come whole; 5 would be $679.75 and 6 would be $815.70. Entered as printed - ask Big Apple what was delivered.",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez - 5 more COD invoices in D2 with no payment evidence",
-   "body": "MARTINEZ (12/14/2026): 306863 ($3,684.98), 307069 ($107.30), 307400 ($583.91), 307719 ($2,692.27), 308039 ($569.99) = $7,638.45 are COD and show as past due until a portal screen or receipt is sent, on top of the five from before ($7,431.31).",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Price",
-   "title": "D2 price changes",
-   "body": "D2 (12/14/2026): UP - Martinez Shiragiku vinegar $40.95 -> $49.00, eggs 15 DZ $13.95 -> $19.95; Big Apple limes $52.50 -> $56.95, celery $1.95 -> $2.95; Luxardo Maraschino $36.04 -> $39.04. DOWN - Martinez salmon back to $9.95/LB (from $10.95), avocado 40 CT ripe $69.95 -> $49.95; Big Apple oranges $44.50 -> $35.95; Roku gin $29.70 -> $27.00.",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Open",
-   "title": "H Mart 12/13 - new card *0554",
-   "body": "H MART (12/14/2026): the 12/13 receipt ($79.34, 13 mochi ice creams) was paid with MasterCard credit *0554, not the usual debit *8329 / *0618. The photo cuts off before the date - 12/13 is from the upload label.",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Open",
-   "title": "Three D1 alcohol invoices are ChaChin's - $3,392.87",
-   "body": "CHACHIN (12/08/2026): owner says Southern Glazer's 2580276 ($1,641.43), Acorvina 2261 ($532.94) and Maverick INV1798339 ($1,218.50) are ChaChin's. All three are billed to AKIRO CHICAGO, LLC, so they stay on the Akiro workbook as owed to the vendors, with Charge to = ChaChin: out of Akiro purchases and ratios (bar product -$3,251.40; fees and tax -$141.47). D1 bar is now $2,491.83 = 20.4% of bar sales (was 47.1%). ChaChin owes $3,392.87 for them. The owner wrote 'ChaChin owes to Matilda' - the invoices are on the Akiro account, so the workbook shows it as owed to Akiro; confirm which restaurant ChaChin should pay back.",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Open",
-   "title": "D1 sales entered from typed totals",
-   "body": "SALES (12/08/2026): D1 (11/30-12/06) net sales from the owner's table: Food $45,968.49, Bar $12,197.51, total $58,166.00 (gross $59,603.00 less discounts $1,437.00). Bar is one total, so it sits on 'Open Drink (not allocated)' like N4 - send the ProductMix file to split it into liquor / beer / wine / sake. D1 food 22.4%, bar 47.1% (a large restock week: three Southern Glazer's, two Maverick, two Acorvina, two beer invoices).",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Week D1 - 11 more invoices entered (28 in total)",
-   "body": "D1 (12/08/2026): second upload (ME-photos_1 to _4, five invoice reports, US Foods, D'Fruta) = 11 invoices, $6,860.84. D1 is now 28 invoices, $17,657.41, of which $1,268.51 is charged to Fons Empanadas.",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Open",
-   "title": "Fons Empanadas - another dough invoice, $1,268.51",
-   "body": "US FOODS (12/08/2026): 1566949 (11/30, 15 CS empanada dough, $1,268.51) charged to Fons Empanadas like the three before. Owner 12/08: Fons only owes this one - 1488992 ($1,278.24) recorded as paid back. Fons charged $4,212.53, paid back $2,944.02, still owes Akiro $1,268.51. Akiro still owes US Foods the $1,268.51 (due 12/30). Dated Mon 11/30 - in D1 by the calendar rule.",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Open",
-   "title": "Summary-copy alcohol invoices: tax / delivery split worked out",
-   "body": "D1 (12/08/2026): Southern Glazer's 2580276, 2582920, 5809342 and Acorvina 2261 came as invoice reports that show one adjustment amount instead of tax and delivery separately. Totals are exact. Split entered: Acorvina $10.00 fuel + $36.94 tax; SG 2580276 $13.00 delivery + $66.03 tax; the other two all tax. Send the paper invoices if the split matters.",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Open",
-   "title": "Wabash Seafood is back - 357434",
-   "body": "ALLEN BROTHERS / WABASH (12/08/2026): 357434 (12/04) is a Wabash Seafood invoice (account 303655): bluefin loin 18.26 LB at $24.99 = $464.27. On 11/18 the owner said Akiro no longer buys from Wabash. Entered under Allen Brothers like the earlier Wabash invoices.",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Week D1 (11/30-12/06) entered - 17 invoices",
-   "body": "D1 (12/08/2026): 17 new invoices entered from 20 files, $10,796.57. Skipped: Sysco 924716084 (already in, counted in N4 by owner), a second copy of Maverick INV1798820 and of Regalis 430726. Files ME-photos_1 to _4 were not in the upload (ME-photos, then _5 to _23) - say if they were D1 invoices.",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Open",
-   "title": "Four more invoices dated 11/30 - November or December?",
-   "body": "D1 (12/08/2026): Allen Brothers 355229 ($1,325.96), Martinez 305347 ($3,341.97), Regalis 430726 ($420.00) and True World 9129 ($752.50) are dated Mon 11/30. Entered by the calendar rule = week D1, December ($5,840.43, all Food + $16.95 fees). The Sysco invoice of the same date was moved to N4/November at the owner's request on 12/02. If these should follow it, say so and they move in one step (November food ratio would go up).",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez - 4 COD invoices in D1 with no payment evidence",
-   "body": "MARTINEZ (12/08/2026): 305347 ($3,341.97), 305686 ($106.40), 306192 ($1,423.04), 306589 ($926.38) = $5,797.79 are COD and show as past due until a portal screen or receipt is sent. 304761 ($1,633.52) is still open too.",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Price",
-   "title": "D1 price changes",
-   "body": "D1 (12/08/2026): Martinez salmon fillet $9.95 (11/30) -> $10.95/LB (12/03); Martinez lime case $42.95 -> $49.95; El Condor aji amarillo pasta $41.88 -> $47.88. True World 9433 is a new, cheaper nori (NOR7220A $150/CS).",
-   "date": "2026-12-08"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Seafood Merchants November = $3,191.65 (matches Daniel)",
-   "body": "SEAFOOD MERCHANTS (12/02/2026): Daniel's November total $3,191.65 = workbook $2,873.90 + invoice 599561 ($317.75), which was paid Sat 10/31 and posted by the vendor 11/03. Per owner, 599561 now counts in November (account month 2026-11; date kept). October paid total -$317.75, November +$317.75. Daniel's total agreeing to the cent also supports 602517 and 602819 having been paid in November.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Sysco 924716084 (11/30) moved to November by owner",
-   "body": "SYSCO (12/02/2026): owner asked to move invoice 924716084 (dated Mon 11/30, $703.27, paid 11/30) from December to November. Its Week is now typed by hand as N4 on the Invoices sheet (1 cell) and the Lines sheet (11 cells) instead of the date formula - an exception to the Monday-Sunday rule, under which 11/30 starts week D1. Effect: N4 food ratio 21.9% -> 23.5%; November purchases +$687.92 product. N4 sales still cover 11/23-11/29 only. To undo: delete the typed 'N4' cells and fill the formula down. OPEN QUESTION: two more invoices are dated 11/30 and not entered yet (Allen Brothers 355229 $1,325.96, True World 9129 $752.50) - November or December?",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "El Condor INV.30370 paid 11/26 (owner)",
-   "body": "EL CONDOR (12/02/2026): owner says INV.30370 ($187.14) was paid on 11/26. Marked PAID on that word - no statement or receipt yet. Every El Condor invoice on file is PAID. Still not on file: INV.30101 ($99.80, October, paid 11/13).",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Seafood Merchants 602517 + 602819 paid on due date (owner)",
-   "body": "SEAFOOD MERCHANTS (12/02/2026): owner says Seafood Merchants invoices are paid on the due date (ACH pull). 602517 marked PAID 11/20 and 602819 PAID 11/23 on that basis - no CAAP for either. Note: the CAAPs on file show other invoices paid after their due dates (601729 due 11/13 paid 11/18; 603104 due 11/25 paid 12/02), so these two dates are by instruction, not evidence. Replace if a CAAP turns up. Open: 604629 (due 12/07) and 605023 (due 12/11).",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "D'Fruta is paid on arrival - 531312 paid 11/09",
-   "body": "D'FRUTA (12/02/2026): owner says D'Fruta La Vida invoices are paid on arrival. 531312 ($93.00) marked PAID on its delivery date 11/09. 531305 (paid, date unknown) given its delivery date 10/20 on the same rule - still counted in October. Rule for the future: enter each D'Fruta invoice as paid on its invoice date.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "US Foods 1488992 paid 12/01 - Fons still owes it back",
-   "body": "US FOODS (12/02/2026): ACH1201 (12/01, $1,278.24) paid 1488992 from the AKIRO PNTO account - every US Foods invoice on file is PAID. This is Akiro paying US Foods for the empanada dough; it is not proof that Fons Empanadas paid Akiro back. Fons still shows $1,278.24 owed on the 'Paid back' sheet - confirm whether Fons has reimbursed it (and when). | 12/02/2026: owner asked to count this payment in November (account month 2026-11); the processed date 12/01 is kept. RESOLVED 12/08/2026: owner says Fons only owes 1566949 - 1488992 paid back.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Fons Empanadas paid back $1,665.78 - third invoice?",
-   "body": "FONS EMPANADAS (12/02/2026): owner says Fons already paid. Recorded on the new 'Paid back' sheet: US Foods 766357 $808.11 + 1036776 $857.67 = $1,665.78 (the two invoices Akiro had already paid US Foods); date and method not given. Still shown as owed by Fons: US Foods 1488992 (11/27, $1,278.24) - Akiro has not paid US Foods for it yet (due 12/27). Confirm whether Fons has paid that one too, and give the date(s) if known.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "US Foods - 3 N3 invoices paid 11/24",
-   "body": "US FOODS (12/02/2026): ACH1124 (11/24, $1,213.39) paid 1115722, 1167328 and 1219834. ACH1110 and ACH1117 were already recorded on 11/18. Only US Foods invoice open: 1488992 ($1,278.24, empanada dough charged to Fons Empanadas, due 12/27).",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Sysco 924716084 entered - week D1 (December) opened",
-   "body": "SYSCO (12/02/2026): 924716084 (11/30, $703.27: Food $607.49, Supply $80.43, fuel $10.00, tax $5.35) entered and PAID 11/30 (SyscoPay 261130-vFFKJJPg). It is dated 11/30, so it is the first invoice of week D1 (11/30-12/06) and counts in DECEMBER purchases; its payment is dated 11/30 and counts as paid in November. Calendar now has D1-D5 and December. D1 is NOT complete - this is its only invoice so far.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "D1 invoices seen on vendor documents, not on file",
-   "body": "D1 (12/02/2026): known from statements/portals but not received: Allen Brothers 355229 (11/30, $1,325.96), True World 9129 (11/30, $752.50), Big Apple 736686 (12/01, $128.53, paid 12/02). Send with this week's invoices. RESOLVED 12/08/2026: all three received and entered with the D1 batch.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Sysco 924702626 + 924707151 paid",
-   "body": "SYSCO (12/02/2026): SyscoPay 261123-IlobcmUI (11/23, $721.40) paid 924702626 - on its invoice date; SyscoPay 261130-vFFKJJPg (11/30, $1,146.63) paid 924707151 and 924716084. Every Sysco invoice on file is PAID.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Sysco 924716084 ($703.27) not on file - already paid",
-   "body": "SYSCO (12/02/2026): invoice 924716084 ($703.27, Bill To 958245 AKIRO CHICAGO LLC) was paid 11/30 in SyscoPay 261130-vFFKJJPg but is not in the workbook. Its date is not shown; if it is dated 11/28-11/29 it belongs in N4 (November), otherwise D1. Send it; its payment row (11/30, November) will be added then.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Regalis 425538 paid (placeholder date 11/26)",
-   "body": "REGALIS (12/02/2026): statement 11/27 no longer lists 425538 ($280.00) or 426174 - both paid between 11/20 and 11/27. 426174 has its receipt (11/24). 425538 has no receipt: entered with a RANDOM placeholder date 11/26 (November either way), as the owner asked on 11/18 for Regalis payments without dates. Replace with the real date if the receipt turns up. Statement 11/27 balance $840.00 = 427436 + 428430 + 430108; 427436 was then paid 11/30, so Regalis open = 428430 ($420.00, due 12/03) + 430108 ($280.00, due 12/10) = $700.00.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Regalis 426174 paid 11/24",
-   "body": "REGALIS (12/02/2026): payment receipt shows 426174 ($420.00) paid 11/24 by ACH ***8500. Still open with no evidence: 425538 (11/05, $280.00, due 11/20).",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Regalis 427436 paid 11/30 - 425538 still open",
-   "body": "REGALIS (12/02/2026): payment receipt shows 427436 ($140.00) paid 11/30 by ACH ***8500. 426174 was then shown paid 11/24. One OLDER invoice has no payment evidence: 425538 (11/05, $280.00, due 11/20). Regalis sends one receipt per invoice - send theirs if they were paid. Also open: 428430 ($420.00, due 12/03), 430108 ($280.00, due 12/10).",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "True World 8485 + 8885 paid 11/30",
-   "body": "TRUE WORLD (12/02/2026): statement 96266 (12/02) shows payment CC# 194427 on 11/30 for $1,505.00, bringing the balance to $0.00 = 8485 + 8885. The statement's other November payments match the workbook: CC# 195300 $1,127.50 on 11/06 (7321), CC# 155913 $755.00 (7699 + 7948; statement posts it 11/11, receipt dated 11/13 - kept), CC# 141747 $1,130.00 on 11/20 (8101 + 8337). Every True World invoice on file is PAID.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Open",
-   "title": "True World 9129 ($752.50) not on file",
-   "body": "TRUE WORLD (12/02/2026): statement 96266 lists invoice 9129 (11/30, $752.50) - the statement's total due. Week D1, not received yet. Send it with this week's invoices.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Allen Brothers 345180 + 349532 paid",
-   "body": "ALLEN BROTHERS (12/02/2026): portal shows 345180 ($872.70) Paid 11/20 and 349532 ($1,275.95) Paid 11/28. 354292 ($235.83) Not Yet Due (12/04) - matches. 341695 and 338945 already recorded.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Allen Brothers 355229 ($1,325.96) not on file",
-   "body": "ALLEN BROTHERS (12/02/2026): portal lists invoice 355229 (11/30, $1,325.96, due 12/07, not yet due) - week D1, not received yet. Send it with this week's invoices.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Seafood Merchants 603104 + 603571 + 603741 paid 12/02",
-   "body": "SEAFOOD MERCHANTS (12/02/2026): CAAP 567001915 (Akiro Chicago, $1,447.82) paid 603104, 603571 and 603741.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Seafood Merchants 602517 + 602819 skipped",
-   "body": "SEAFOOD MERCHANTS (12/02/2026): 602517 (11/06, $409.10, due 11/20) and 602819 (11/09, $239.60, due 11/23) are older than the three invoices paid on 12/02 but are in neither CAAP 563931838 (11/18) nor CAAP 567001915 (12/02). Either a cash application between 11/18 and 12/02 was not sent, or they were skipped - check ($648.70).",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Big Apple - 7 invoices paid (11/21 and 12/02)",
-   "body": "BIG APPLE (12/02/2026): card *0618 paid $787.81 on 11/21 (735516, 735716, 735805, 735806, 735813) and $572.62 on 12/02 (736092, 736413 and 736686). Every Big Apple invoice on file is PAID. No card surcharge.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Big Apple 736686 ($128.53) not on file - already paid",
-   "body": "BIG APPLE (12/02/2026): the 12/01 aging report lists 736686 (12/01/2026, $128.53), paid 12/02 inside the $572.62 card payment. The invoice is not in the workbook (week D1, 11/30-12/06). Send it with this week's invoices; its payment row will be added then.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "True World 8101 + 8337 paid 11/20",
-   "body": "TRUE WORLD (12/02/2026): receipt CC# 141747 dated 11/20 paid 8101 and 8337 ($1,130.00) by credit card. Still open: 8485 (N3, $752.50, due 11/24) and 8885 (N4, $752.50, due 12/01) - both past due.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Nice Ice 054155 entered (O1) - paid 11/04",
-   "body": "NICE ICE (12/02/2026): 054155 (09/28, week O1, $96.00 ice + $10.00 delivery = $106.00) entered from the PDF, PAID 11/04 by Wholesail CC. Adds $96.00 to October bar purchases (O1 bar 25.6% -> 26.4%). All three Nice Ice invoices on the portal are now in the workbook and paid.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Nice Ice 054155 ($106.00) not on file",
-   "body": "NICE ICE (12/02/2026): the Wholesail portal lists a third invoice, 054155 (09/28, $106.00, due 10/13, 'Paid 22d late' = paid 11/04, the same day as 054277). It is not in the workbook - the portal shows only the total. Send the invoice PDF to enter it (week O1) with its 11/04 payment.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Nice Ice card fee = 2.75% ($11.38 in November)",
-   "body": "NICE ICE (12/02/2026): Daniel says he paid Nice Ice $425.38 in November. The three invoices paid in November total $414.00 (054155 $106.00 + 054277 $154.00 on 11/04, 054676 $154.00 on 11/17); $414.00 x 2.75% Wholesail card fee = $11.38 -> $425.38 exactly. So Akiro does pay the 2.75% card fee (answers the 11/18 question). The fee is not entered: decide whether card fees (Nice Ice 2.75%, El Condor 3%) should be tracked in Freight & Fees.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Alcohol portal - 10 more November payments",
-   "body": "ALCOHOL PORTAL (12/02/2026): November payments (16 invoices, $7,715.58) = the 6 recorded on 11/18 ($2,619.82) + 10 new ($5,095.76): Maverick INV1783958 + INV1783963 11/18, Southern Glazer's 2521130 11/19, Maverick INV1785099 + Acorvina 2184 11/20, Southern Glazer's 2531059 + Maverick INV1787625 11/25, Maverick INV1787416 + INV1787425 + Lakeshore 581009 11/27. Every October alcohol invoice is now paid. Open alcohol: only November invoices, none due before 12/04.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Martinez - 8 COD invoices paid 11/23 and 11/30",
-   "body": "MARTINEZ (12/02/2026): portal shows 302285, 302654, 303210, 303462 paid 11/23 ($4,397.03) and 303609, 303851, 304167, 305020 paid 11/30 ($3,700.39); dates derived from 'Paid Xd late' - both Mondays, as before. All eight amounts match the workbook.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez 304761 skipped - still past due",
-   "body": "MARTINEZ (12/02/2026): 304761 (11/27, $1,633.52) shows 'Past due 5d' on the portal although the later 305020 (11/28) was paid on 11/30 - it was skipped in the 11/30 payment. Also on the portal: HI305332 (11/30, $0, Paid, no customer name) - a zero invoice, not entered. Credit 302464 (-$46.59) is not on this screen and still not on file.",
-   "date": "2026-12-02"
-  },
-  {
-   "tag": "Open",
-   "title": "N4 sales from owner's totals - bar split missing",
-   "body": "N4 SALES (11/30/2026): owner typed the totals for 11/23-11/29 - Food $37,473.50, Bar $9,580.00, Total $47,053.50. No ProductMix was sent, so the figures are NOT reconciled to a Toast report and the bar is not split: the whole $9,580.00 sits on the 'Open Drink (not allocated)' line, so the total bar ratio works but cocktails / beer / wine / sake / non-alcoholic show no N4 sales. Ratios: food 21.9% ($8,212.40), bar 12.7% ($1,218.81). Send the ProductMix 11/23-11/29 to split the bar and confirm the totals (and whether gift cards and Open Food/Drink are in them).",
-   "date": "2026-11-30"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N4 entered - 19 invoices, $11,028.43 billed",
-   "body": "N4 (11/30/2026): 19 invoices dated 11/23-11/28 entered, all foot. 3 register receipts (Cermak, H Mart, Joong Boo) paid by debit *8329 on 11/25. November is complete once the N4 sales arrive.",
-   "date": "2026-11-30"
-  },
-  {
-   "tag": "Resolved",
-   "title": "US Foods 1488992 - $1,278.24 empanada dough = Fons Empanadas",
-   "body": "US FOODS (11/30/2026): 1488992 (11/27) is 15 cases of empanada dough, $1,253.70 + $12.00 fuel + $12.54 tax = $1,278.24. Charged to Fons Empanadas by the 11/16 rule (not in Akiro purchases; Akiro still owes US Foods). Fons Empanadas now owes Akiro for 3 invoices: 766357 $808.11 + 1036776 $857.67 + 1488992 $1,278.24 = $2,944.02. Confirm. | 12/02/2026: Fons paid back the first two ($1,665.78); only 1488992 ($1,278.24) is still owed by Fons.",
-   "date": "2026-11-30"
-  },
-  {
-   "tag": "Open",
-   "title": "Cermak receipt says 'REFUNDED TRANSACTION'",
-   "body": "CERMAK (11/30/2026): new vendor. Receipt 00126099 (11/25, $39.76, chicken party wings) prints 'REFUNDED TRANSACTION' and a signature line at the bottom although the card slip says Purchase. Entered as a paid purchase (Food). Confirm it was not refunded, and that chicken wings are an Akiro kitchen purchase.",
-   "date": "2026-11-30"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N3 lime juice moved from Food to Bar",
-   "body": "CORRECTION (11/30/2026): US Foods 1115722 (11/17) lime juice 9/0.5 GAL, $75.49, was entered as Food on 11/24; every earlier lime juice is Bar / Cocktails & liquor. Moved. N3 food ratio 21.2% -> 21.0%, bar 21.8% -> 22.5%.",
-   "date": "2026-11-30"
-  },
-  {
-   "tag": "Price",
-   "title": "Prices N4",
-   "body": "PRICES (11/30/2026): Sysco duck leg confit $13.15/LB vs $12.766 (11/16) and $12.75 (11/05); can liners $51.48 vs $49.99. Martinez bluefin Mexico $18.00/LB vs the $24.95 belly loin on 11/20; Martinez limes 150 CT $42.95 vs Big Apple $47.50. Big Apple tamari $134.50 vs $132.50.",
-   "date": "2026-11-30"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N3 sales $55,151.49 - food 21.2%, bar 21.8%",
-   "body": "N3 SALES (11/24/2026): Toast ProductMix 11/16-11/22 (-546 North Wells Street-Akiro), Menu groups, Net item amt. Food $43,344.99 (food menu $43,324.98 + Open Food $20.01), Cocktails & liquor $6,999.00 (Akiro Cocktails $6,666.00 + LICOR $333.00), Beer $626.50, Wine $1,719.00, Sake $1,600.00, Non-alcoholic $711.00, Open Drink $151.00 = $55,151.49 = the report's net total to the cent. Gift card $150.00 excluded. Sales down 14.0% on N2 ($64,099.71, which had a $2,875 event). Ratios: food 21.2% ($9,193.24), bar 21.8% ($2,576.44). November to date: food 22.7%, bar 15.3%. Open Food holds a $10.00 Virgin Lychee Martini (a drink) and a $0.01 'Gratuity'.",
-   "date": "2026-11-24"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N3 entered - 17 invoices, $12,378.63 billed",
-   "body": "N3 (11/24/2026): 17 invoices dated 11/16-11/21 entered, all Bill To Akiro, all foot. Sysco 924685404 already paid 11/16. Now on file: Allen Brothers 349532, Regalis 428430, Sysco 924685404, Martinez 302285 + 302654.",
-   "date": "2026-11-24"
-  },
-  {
-   "tag": "Open",
-   "title": "US Foods small-order fee: $70 in N3",
-   "body": "US FOODS (11/24/2026): two N3 deliveries were under the minimum and each carried a $35.00 'PRONTO UNDER MIN' charge on top of $12.00 fuel: 1167328 (11/18, $296.33 product) and 1219834 (11/19, one $53.55 case of furikake with $47.00 of fees). Both orders were placed 11/17, the same day as the big 1115722 delivery - one combined order would have saved $70.00 + $24.00 fuel.",
-   "date": "2026-11-24"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez credit 302464 still not on file",
-   "body": "MARTINEZ (11/24/2026): 302285 and 302654 are now entered. Credit 302464 (11/13, -$46.59, seen on the portal 11/18) has still not been received - send it. N3 Martinez COD invoices with no payment evidence: 302285, 302654, 303210, 303462, 303609 = $4,762.72.",
-   "date": "2026-11-24"
-  },
-  {
-   "tag": "Price",
-   "title": "Prices N3",
-   "body": "PRICES (11/24/2026): Martinez eggs XL 15 DZ $13.95 vs $11.95 (11/09); salmon $10.00 on 11/16 then $10.95 on 11/19; Big Apple limes $47.50 vs $45.50. Southern Glazer's: Aspen vodka $23.25 vs $25.54, Haiken lychee $21.75 vs $23.25, Roku gin $29.70 vs $27.00. Allen Brothers chuck flap shipped over the order again (20.10 LB for 17 ordered).",
-   "date": "2026-11-24"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Regalis statement 11/20 - no payments; 428430 not on file",
-   "body": "REGALIS (11/20/2026): statement dated 11/20 (Akiro Chicago, customer #4787) lists 425538 $280.00 (due 11/20), 426174 $420.00 (due 11/24), 427436 $140.00 (due 11/28) - all open, matches the workbook - plus 428430 (11/18, $420.00, due 12/03), which is NOT on file. Balance $1,260.00 = workbook $840.00 + 428430. No payment since the 11/13 statement. Send invoice 428430 (N3) to enter it.",
-   "date": "2026-11-20"
-  },
-  {
-   "tag": "Resolved",
-   "title": "El Condor $413.40 explained - 30227 paid 11/13",
-   "body": "EL CONDOR (11/18/2026): statement 10/18-11/18 shows 11/13 payments $301.56 (INV.30227) + $99.80 (INV.30101) = $401.36; with the 3% card surcharge ($12.04) = Daniel's $413.40. 30227 marked PAID 11/13. Balance due $187.14 = INV.30370, matches the workbook. Surcharge not entered (same as October).",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Open",
-   "title": "El Condor INV.30101 not on file",
-   "body": "EL CONDOR (11/18/2026): statement shows an opening balance of $99.80 on 10/18 = INV.30101, paid 11/13 (payment 11273). The invoice is not in the workbook (numbered between 30003 of 10/03 and 30227 of 10/28, so an October invoice). Send it to enter it with its payment; it adds $99.80 to October.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Seafood Merchants 601729 + 601995 paid 11/18",
-   "body": "SEAFOOD MERCHANTS (11/18/2026): CAAP 563931838 (Akiro Chicago, $1,190.05) paid 601729 (O5) and 601995 (N1). CAAP 563931839 (Kayao Chicago LLC, $642.67) and CAAP 563931840 (Matilda Clandestino, $3,315.13) received at the same time - NOT entered (other restaurants).",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "True World 7321 paid 11/06 (bank)",
-   "body": "TRUE WORLD (11/18/2026): bank screenshot shows debit card *0618 charge $1,127.50 posted 11/06 (purchase 11/05) = 7321. Bank also confirms $755.00 posted 11/12 (purchase 11/10) = 7699 + 7948 (receipt says 11/13; kept), and 10/16, 10/23, 10/30 = 6121, 6530, 6927. True World open now: 8101 ($752.50, due 11/17) and 8337 ($377.50, due 11/20).",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "El Condor - Daniel's $413.40 payment does not match",
-   "body": "EL CONDOR (11/18/2026): Daniel says he paid El Condor $413.40 (date not given). It matches no invoice or combination, with or without the 3% card surcharge. Open: INV.30227 ($301.56, due 11/11) and INV.30370 ($187.14, due 11/26) = $488.70. 30227 + 30003 = $416.40 is $3.00 off, and 30003 stays PAID in October (owner 10/21 + October table $237.92 = 29851 + 30003 + card fee). Owner agreed 11/18: keep 30003 paid; ask El Condor for a statement (or Daniel's receipt / card charge) showing which invoices the $413.40 paid. Nothing entered until then.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Open",
-   "title": "Wabash 328841 paid - date unknown",
-   "body": "WABASH (11/18/2026): owner confirms 328841 (10/08, $517.65) is paid; no date or month given, so it counts as paid in no month ('no date'). Akiro no longer buys from Wabash. Give the month if known.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Open",
-   "title": "Regalis - 3 October invoices paid (date unknown)",
-   "body": "REGALIS (11/18/2026): statement 11/13 no longer lists 421338, 422285, 423259 ($1,120.00), which were open on the 10/30 statement - paid between 10/30 and 11/13. Per owner 11/18 the dates are RANDOM placeholders between the statements: 421338 and 422285 on 11/02, 423259 on 11/05 (all November). Replace with real dates if they turn up. Statement 11/13 balance $700.00 = 425538 + 426174 matches the workbook; 427436 (11/13, $140.00) not on it yet. Statements 10/23 and 10/30 were already in the workbook.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "D'Fruta 531305 paid - date unknown",
-   "body": "D'FRUTA (11/18/2026): owner confirms 531305 (10/20, $93.00) is paid; no date given. Entered with no date and Account month 2026-10 (Daniel's October table shows it paid). Give the date or month if different. 531312 (11/09, $93.00) is still NOT PAID - no payment record.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Alcohol portal - 5 more November payments",
-   "body": "ALCOHOL PORTAL (11/18/2026): Payment Date filter (This month / Paid, 6 of 6, $2,619.82) shows Maverick INV1779532 paid 11/05, Acorvina 2151 11/06, Maverick INV1781618 + INV1781622 11/10, Acorvina 2165 11/13 and Lakeshore 556702 11/13. Corrects the earlier note that only Lakeshore was paid (that screen was filtered by Invoice Date). All alcohol invoices due so far are paid; all are October invoices paid in November.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Lakeshore 556702 paid",
-   "body": "LAKESHORE (11/18/2026): alcohol payment portal shows 556702 ($232.22, N2) Paid 11/13/2026. Supersedes 'Lakeshore 556702 unpaid'. The portal's 'This month / Paid' list has only this invoice - so no Maverick, Acorvina or Southern Glazer's invoice was paid through it in November so far.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "True World 7699 + 7948 paid",
-   "body": "TRUE WORLD (11/18/2026): receipt CC# 155913 dated 11/13 paid 7699 and 7948 ($755.00) by credit card. Still open: 7321 (O5, $1,127.50, due 11/03 - past due), 8101 (N2, $752.50, due 11/17 - past due), 8337 (N2, $377.50, due 11/20).",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Allen Brothers 338945 paid",
-   "body": "ALLEN BROTHERS (11/18/2026): corrected portal screenshot shows 338945 (O5, $461.72) Paid 11/06/2026 - counted as paid in November. Supersedes '338945 not on the portal list'. 336078 Paid 10/30 matches the workbook.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Allen Brothers 341695 paid",
-   "body": "ALLEN BROTHERS (11/18/2026): portal shows 341695 (N1, $1,565.42) Paid 11/14/2026. 345180 (N2, $872.70, due 11/16) shown Overdue, still open.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Allen Brothers 349532 not on file",
-   "body": "ALLEN BROTHERS (11/18/2026): portal lists invoice 349532 (11/17, $1,275.95, due 11/24, not yet due) - N3, not received yet. Send it to enter.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Allen Brothers 338945 not on the portal list",
-   "body": "ALLEN BROTHERS (11/18/2026): workbook has 338945 (10/27, O5, $461.72, due 11/03) NOT PAID, but the portal screenshot only showed 11/02 onward. Check whether it was paid (date?) or is still open.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Sysco - 6 invoices paid (SyscoPay 11/09 and 11/16)",
-   "body": "SYSCO (11/18/2026): SyscoPay 261109-V71k5fn8 (11/09, $1,371.66) paid 924650630, 924657928, 924667705; SyscoPay 261116-ZzNkoScP (11/16, $1,678.46) paid 924670084, 124B5639M, 924672595 and 924685404. All Sysco invoices on file now PAID.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Sysco 924685404 not on file",
-   "body": "SYSCO (11/18/2026): invoice 924685404 ($580.85, Bill To 958245 AKIRO CHICAGO LLC) was paid 11/16 in SyscoPay 261116-ZzNkoScP but the invoice is not in the workbook. Send it to enter it (likely N2 or N3) with its payment row.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Nice Ice - 2 invoices entered",
-   "body": "NICE ICE (11/18/2026): new vendor. 054277 (10/07, O2, $154) PAID 11/04 and 054676 (11/06, N1, $154) PAID 11/17, both by Wholesail CC. Portal shows 0 open. Ice entered as Bar / Cocktails & liquor - confirm. 054277 adds $154 to October.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Nice Ice - Wholesail card fee?",
-   "body": "NICE ICE (11/18/2026): Kayao is charged a 2.75% Wholesail card fee. Akiro's invoices show exactly $154.00 paid, no fee. Check the card statement; add the fee to Freight & Fees if charged.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Martinez - 6 COD invoices paid",
-   "body": "MARTINEZ (11/18/2026): portal shows all six N1/N2 COD invoices paid - 299297, 299530, 300361 on 11/09 ($5,646.64) and 300825, 301621, 301873 on 11/16 ($7,669.10); dates derived from 'Paid Xd late'. Martinez pays weekly (Mondays), 3-7 days after COD.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Martinez - 2 invoices + 1 credit not on file",
-   "body": "MARTINEZ (11/18/2026): the portal lists invoices 302285 (11/16, $2,625.86, past due) and 302654 (11/17, $89.90, past due) - N3, not received yet - and CREDIT 302464 (11/13, -$46.59, 'Available', not yet applied) - not received. Send the three documents to enter them; the credit belongs in N2.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "US Foods 598835 entered",
-   "body": "US FOODS (11/18/2026): vendor-ship invoice 598835 (11/03, $49.43, 1 CS Real guava puree syrup) received and entered in N1, PAID 11/10 by ACH1110. ACH1110 ($1,266.90) now fully matched. Supersedes the 'invoice missing' item.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "US Foods 598835 - paid, invoice missing",
-   "body": "US FOODS (11/18/2026): ACH 24168874-ACH1110 (11/10) paid $49.43 on \"Vendor Ship #598835\" dated 11/03/2026 - a drop-ship/FedEx invoice that is NOT in the workbook. Send the invoice (US Foods portal > Invoices > 598835) and I will enter it in N1 with its payment. Until then N1 purchases are $49.43 short. | RESOLVED 11/18/2026: invoice received and entered.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "US Foods ACH1110 + ACH1117 recorded",
-   "body": "US FOODS (11/18/2026): ACH1110 (11/10, $1,266.90) and ACH1117 (11/17, $1,167.70) recorded - 462387, 766357, 901527, 1036776 now PAID. Every US Foods invoice in the workbook is paid. 766357 and 1036776 are Fons Empanadas' (paid by Akiro): Fons Empanadas still owes Akiro $1,665.78.",
-   "date": "2026-11-18"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Seafood Merchants CAap 563652540 - 3 paid",
-   "body": "SEAFOOD MERCHANTS (11/17/2026): cash application CAap 563652540 dated 11/17/2026 applied $1,035.15 to 600195 ($239.60, due 11/02), 600648 ($471.20, due 11/05) and 601137 ($324.35, due 11/09) - all PAID 11/17. Still open: 601729 ($640.70, due 11/13 - past due), 601995, 602517, 602819, 603104, 603571 ($1,846.75 not yet due). Seafood Merchants open now $2,487.45 on 6.",
-   "date": "2026-11-17"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N2 sales added",
-   "body": "N2 SALES ADDED (11/16/2026) from ProductMix 11/09-11/15: net $64,099.71, reconciled to the cent - Food $49,438.21 (Food menu $46,551.20 + Open Food $2,887.01), Cocktails & liquor $8,453.00 (Akiro Cocktails $7,160.00 + Licor $1,293.00), Beer $875.00, Wine $2,833.00, Sake $1,714.00, Non-alcoholic $682.00, Open Drink $104.50. No gift cards. Sales up 5.2% on N1. N2 FOOD RATIO 25.3% (N1 21.4%), BAR RATIO 22.1% (N1 0.3%).",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Open",
-   "title": "N2 event in Open Food",
-   "body": "N2 EVENT (11/16/2026): Open Food includes \"Events Menu Option #3\" x 25 = $2,875.00 (a group event rung as an open item). Counted in Food sales per the standing rule (Open Food -> Food). Without it N2 food sales would be $46,563.20 and the food ratio 26.8% instead of 25.3%. Say if events should be kept out of the ratios.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Open",
-   "title": "US Foods empanada dough = Fons Empanadas",
-   "body": "FONS EMPANADAS (11/16/2026): per owner, US Foods 766357 (11/07, $808.11, 9 CS empanada dough) and 1036776 (11/14, $857.67, 10 CS) are Fons Empanadas' - Akiro does not use empanada dough. Both billed to AKIRO PNTO, so Akiro still owes US Foods (due 12/07 and 12/14); Charge to = Fons Empanadas takes them out of Akiro's N1/N2 purchases, vendor spend and ratios. Fons Empanadas owes Akiro $1,665.78. 766357 was entered as Cha Chin on 11/10 - corrected.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Resolved",
-   "title": "D'Fruta 531312 - $93 open",
-   "body": "D'FRUTA (11/16/2026): 531312 (11/09, $93.00, due on receipt) entered NOT PAID - no payment record. With 531305 (10/20, $93.00, still NOT PAID - Daniel shows it paid, awaiting your OK) D'Fruta is $186.00 open. Delivery is $28.00 on a $65.00 order every time (43%).",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N2 second batch entered",
-   "body": "N2 SECOND BATCH (11/16/2026): 20 more invoices dated 11/09-11/14 (ME-photos_1-20), each footed to its printed total. N2 now has 31 invoices. Toast ProductMix for N2 (11/09-11/15) still needed.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Price",
-   "title": "Price changes N2 (second batch)",
-   "body": "PRICES (11/16/2026): Martinez Mexican avocado 40 CT $69.95/CA vs $50.95 on 11/06 (+37%) and $35.95 on 10/26; bluefin Spain (100+) $18.00/LB vs $17.50 on 11/02. Big Apple Kikkoman panko $59.50 vs $38.95 on 11/07 (+53%) - Sysco was $36.85. Down: Big Apple limes $45.50 vs $49.95, tamari $132.50 vs $135.50; Martinez egg $11.95 vs $12.95.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Billing",
-   "title": "Allen Brothers chuck flap - eighth over-ship",
-   "body": "ALLEN BROTHERS (11/16/2026): 345180 chuck flap ordered 17.00 LB, shipped 20.80 LB (+3.80 LB, +$45.56) - eighth time in a row and the largest overage yet.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez COD - N2 adds $7,669.10",
-   "body": "MARTINEZ (11/16/2026): N2 adds 300825 ($2,483.75, due 11/09), 301621 ($4,068.02, due 11/12) and 301873 ($1,117.33, due 11/13) - all COD with no payment evidence. Martinez open now $13,315.74 on 6 invoices (with N1).",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N2 entered",
-   "body": "N2 ENTERED (11/16/2026): 11 invoices dated 11/10-11/14 (11 files: 4 digital, 7 photos), each footed to its printed total. Target is a new vendor (one Vendors row). Toast ProductMix for N2 (11/09-11/15) still needed for the ratios.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Resolved",
-   "title": "US Foods 1036776 - Akiro or Cha Chin?",
-   "body": "US FOODS (11/16/2026): 1036776 (11/14, $857.67 - 10 CS empanada dough $837.30 + $12.00 fuel + $8.37 tax, PO ADOLFO) is billed to AKIRO PNTO like 766357, which the owner moved to Cha Chin on 11/10. Entered as Akiro until the owner says otherwise; Charge to = Cha Chin would take it out of Akiro's N2 numbers. | SUPERSEDED 11/16/2026: both empanada-dough invoices are Fons Empanadas', per owner.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Lakeshore 556702 - no payment yet",
-   "body": "LAKESHORE (11/16/2026): 556702 (11/12, $232.22) is due on the invoice date and shows NOT PAID - send the Fintech screenshot when it posts.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Price",
-   "title": "Price changes N2",
-   "body": "PRICES (11/16/2026): Sysco Nishiki rice $61.75/bag vs $65.99 (Sysco 10/05) and $68.50 (Big Apple 11/02) - cheapest source this month. Cacao Barry pate a glacer $97.89 vs $96.95. US Foods lime juice bought as 4 single jugs at $10.91 vs the 9-jug case at $8.28/jug.",
-   "date": "2026-11-16"
-  },
-  {
-   "tag": "Open",
-   "title": "N1 bar purchases missing?",
-   "body": "N1 BAR (11/10/2026): N1 has $12,849.50 of bar sales but only $44.67 of bar purchases (Sysco Niagara water) - no Southern Glazer's, Maverick, Lakeshore, Acorvina or other alcohol invoice dated 11/02-11/08 was in the batch. Bar ratio 0.3%. If alcohol was delivered that week, send those invoices (Fintech / portal).",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N1 sales added",
-   "body": "N1 SALES ADDED (11/10/2026) from ProductMix 11/02-11/08: net $60,911.00, reconciled to the cent - Food $48,061.50 (Food menu $48,006.50 + Open Food $55.00; no \"special\" menu), Cocktails & liquor $8,436.00 (Akiro Cocktails $7,494.00 + Licor $942.00), Beer $686.00, Wine $1,704.00, Sake $1,117.00, Non-alcoholic $809.00, Open Drink $97.50. Gift card $125.00 excluded (report net already leaves it out). Sales up 17.4% on O5. N1 FOOD RATIO 21.4% (O5 27.7%), BAR RATIO 0.3% (see the bar item). US Foods 766357 (Cha Chin) is not in N1 purchases.",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Resolved",
-   "title": "US Foods 766357 charged to Cha Chin",
-   "body": "CHA CHIN (11/10/2026): US Foods 766357 (11/07, $808.11 - 9 CS empanada dough $753.57 + $47.00 fees + $7.54 tax) is billed to AKIRO PNTO but is Cha Chin's, per owner. Charge to = Cha Chin: out of Akiro's N1 purchases, vendor spend and ratios; still in what Akiro owes US Foods (due 12/07). Cha Chin owes Akiro $808.11. | SUPERSEDED 11/16/2026: both empanada-dough invoices are Fons Empanadas', per owner.",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Resolved",
-   "title": "N1 entered",
-   "body": "N1 ENTERED (11/10/2026): November weeks N1-N4 added to the Calendar. 16 invoices dated 11/02-11/07, each footed to its printed total. Toast ProductMix for N1 (11/02-11/08) still needed for the ratios.",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez COD - no payment evidence",
-   "body": "MARTINEZ (11/10/2026): 299297 ($3,994.93, due 11/02), 299530 ($316.18, due 11/03) and 300361 ($1,335.53, due 11/06) are COD and show NOT PAID - $5,646.64. Send the portal screenshot or Daniel's table and I will mark them paid.",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Price",
-   "title": "Price changes N1",
-   "body": "PRICES (11/10/2026): Martinez salmon $10.95/LB on 11/06 vs $9.65 on 11/02 (+13.5%); Mexican avocado $49.95 vs $35.95 on 10/26 (+39%); egg XL $12.95 vs $10.95. Sysco media crema $63.79 vs $57.95 (+10%). Big Apple limes $49.95 vs $42.50, Nishiki rice $68.50 vs $66.00. Down: bluefin $17.50 vs $17.75, Sysco duck confit $12.75/LB vs $14.89, can liners $49.99 vs $57.99.",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Billing",
-   "title": "Allen Brothers chuck flap - seventh over-ship",
-   "body": "ALLEN BROTHERS (11/10/2026): 341695 chuck flap ordered 17.00 LB, shipped 17.95 LB (+$11.39) - seventh time in a row.",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Billing",
-   "title": "True World 7699 short-shipped",
-   "body": "TRUE WORLD (11/10/2026): 7699 (11/03) ordered 2 CS nori, shipped and billed 1 CS - billing is correct, delivery was short. 7948 (11/06) brought 1 more: 2 cases for the week.",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Billing",
-   "title": "US Foods under-minimum fee",
-   "body": "US FOODS (11/10/2026): 766357 (11/07) carries a $35.00 Pronto under-minimum fee plus $12.00 fuel on a one-item order - fees are 6.2% of product. The 10/30 invoice had no under-minimum fee.",
-   "date": "2026-11-10"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Allen Brothers / H Mart",
-   "body": "INVOICE NUMBERING (11/06/2026): four invoices carried a different invoice # in Line Items than in Invoices in the old workbook - Wabash 310155 and 313375 (missing '(Wabash)'), H Mart 'REG 2 / 3847' vs 'REG 2 / Seq 3847' and 'Seq 5854' vs 'Seq 5854 / REG 4'. Amounts agreed. Corrected in the Lines table on migration so every line links to its invoice.",
-   "date": "2026-11-06"
-  },
-  {
-   "tag": "Open",
-   "title": "Sysco / True World / Regalis",
-   "body": "PAID WITHOUT A DATE (11/06/2026): Sysco 924481668 ($1,111.66), True World 4231 ($1,127.50) and Regalis 413135 ($420.00) are PAID on owner instruction but no payment date was ever given - $2,659.16 counts as paid in no month ('no date'). Ask Daniel for the dates to place them in August or September.",
-   "date": "2026-11-06"
-  },
-  {
-   "tag": "Open",
-   "title": "Chicago Beverage Systems",
-   "body": "CASH WITHOUT INVOICE (11/06/2026): Chicago Beverage Systems $400 cash (October, no receipt) lives only on the Payments table. It is excluded from purchases and ratios on purpose and now also appears on the dashboard's Owed/Paid view as cash.",
-   "date": "2026-11-06"
-  },
-  {
-   "tag": "Resolved",
-   "title": "True World statement 95268 – only 7321 open",
-   "body": "Statement 11/03: 6530 paid 10/23 (CC# 101199) and 6927 paid 10/30 (CC# 165671) – dates corrected from the 10/31 placeholder, still October. Total due $1,127.50 = 7321 (due 11/03).",
-   "date": "2026-11-03"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Seafood Merchants 599561 confirmed by vendor",
-   "body": "Cash Application CAAP 559415522 (Akiro Chicago, 11/03) applied $317.75 to IN599561 – matches the payment recorded 10/31. Still open with Seafood Merchants: $1,675.85 (600195, 600648, 601137, 601729). CAAP 559415523 ($139.14) is Kayao – not entered.",
-   "date": "2026-11-03"
-  },
-  {
-   "tag": "Resolved",
-   "title": "D'Fruta, NICE ICE and Maverick accepted",
-   "body": "Owner accepts the small differences with Daniel's October table: D'Fruta $93.00, NICE ICE $84.25, Maverick $84.12. Remaining gap $2,691.47 is Seafood Merchants and Wabash (still unpaid) and Big Apple.",
-   "date": null
-  },
-  {
-   "tag": "Resolved",
-   "title": "Chicago Beverage $400 – cash, no receipt",
-   "body": "Cash purchase in October with no receipt. Recorded on the Payments tab (Cash payments without an invoice) only – not in purchases or ratios. Daniel's $400 is explained.",
-   "date": null
-  },
-  {
-   "tag": "Open",
-   "title": "Maverick 1767820 paid in October – $84.12 left",
-   "body": "Maverick 1767820 (09/01, $1,125.62) counted as paid in October (date moved to 10/01). October Maverick payments $5,642.21 vs owner's $5,726.33 – $84.12 still to explain.",
-   "date": "2026-09-01"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Grocery account settled ($34.16 difference)",
-   "body": "Owner's grocery total (Mochi + Restaurant Depot/Grocery) $658.99 vs $693.15 of October register receipts. The $34.16 difference is accepted as a receipt missing from Daniel's record. Closed.",
-   "date": null
-  },
-  {
-   "tag": "Resolved",
-   "title": "El Condor matches (card fee)",
-   "body": "INV.29798 was paid in September (date moved to 09/30). October: INV.29851 + INV.30003 = $231.00; owner's $237.92 includes about $6.92 card surcharge. INV.30227 ($301.56) due 11/11.",
-   "date": "2026-09-30"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Regalis matches – October $1,260.00",
-   "body": "Regalis statement 10/30: 419546 no longer listed (paid). Balance $1,120.00 = 421338 (past due since 10/31), 422285 and 423259. October payments $1,260.00 match the owner's table.",
-   "date": "2026-10-30"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Big Apple paid – card receipt $974.47",
-   "body": "Owner: all 7 open Big Apple invoices ($1,036.86) paid. Card receipt 11/03 ($974.47, Auth 192500) covers the six invoices from 10/19 on – recorded as paid 10/31 per owner; 734252 paid 10/30. Nothing owed to Big Apple.",
-   "date": "2026-11-03"
-  },
-  {
-   "tag": "Resolved",
-   "title": "True World 6530 and 6927 paid last week",
-   "body": "Owner: 6530 ($752.50) and 6927 ($1,127.50) paid the week of 10/26 (day not given – 10/31 used). October True World payments $5,262.50, matching the owner's table. 7321 ($1,127.50) due 11/03.",
-   "date": "2026-10-26"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Wabash 328841 overdue 18 days – $517.65",
-   "body": "Portal: 331082 and 333063 paid 10/23, 334752 and 336078 paid 10/30; 338945 ($461.72) due 11/03. October Allen Brothers + Wabash paid $7,588.54 vs owner's $8,106.19 – the $517.65 difference is exactly Wabash 328841, which the Wabash portal shows OVERDUE 18 days and unpaid – the owner's table counted it by mistake. Pay it.",
-   "date": "2026-10-23"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Sysco fully paid – October $5,787.96",
-   "body": "SyscoPay 261026 (10/26) paid 924617879, 924620078 and 924630141; 261030 (10/30) paid 924638037 less credit 924639234 (–$5.39). October Sysco payments total $5,787.96, matching the owner's table after the two credits (–$70.00 and –$5.39).",
-   "date": "2026-10-26"
-  },
-  {
-   "tag": "Open",
-   "title": "Seafood Merchants: $1,675.85 still open",
-   "body": "10/31 statement: 598624, 599124, 599326 and 599444 paid 10/27 ($1,270.33 – confirmed by Seafood Merchants cash application CAAP 557962012, posted 10/28). 599561 ($317.75) paid Saturday 10/31. Open: 600195 $239.60 (due 11/02), 600648 $471.20, 601137 $324.35, 601729 $640.70.",
-   "date": "2026-10-31"
-  },
-  {
-   "tag": "Resolved",
-   "title": "Acorvina corrected 2165 to $184.31",
-   "body": "Acorvina's October log shows 2165 (10/15) at $184.31 – spirits tax $12.31 instead of $24.63, so the $12.32 overcharge is fixed. October payments $1,967.46 match. Open with Acorvina: $727.25 on 2151, 2165 and 2184, none past due.",
-   "date": "2026-10-15"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez fully paid; 4 more alcohol payments",
-   "body": "Martinez portal: 296160, 296503, 297083, 297266 paid 10/26; 297741, 298525, 298851 paid 11/02, counted in October (10/31) – October Martinez $32,440.00 net of the two credits. Fintech: Southern Glazer's 02483258 and 02492867, Maverick INV1778434 and Lakeshore 531451 paid 10/22–10/30.",
-   "date": "2026-10-26"
-  },
-  {
-   "tag": "Price",
-   "title": "O5 sales down 23%: food 27.7%, bar 19.8%",
-   "body": "ProductMix 10/26–11/01: $51,899.25 net (O4 $67,634.76). Buying stayed at normal levels, so food ran $1,490 over 24% and bar $320 over 17%. October closes at food 24.2% and bar 18.2% on $301,147.57 of sales.",
-   "date": "2026-10-26"
-  },
-  {
-   "tag": "Open",
-   "title": "O5 closed – October is final",
-   "body": "Invoices dated 10/26–10/30, each checked line by line ($13,931.12 with fees and tax). Food $11,248.25, bar $2,230.77, supply $106.27, cleaning $154.44. Against the O5 budget: food about $1,050 under, bar about $230 over the $2,000 cap. Closed 11/02. October final: $70,646.51 of product on $301,147.57 of sales – food 24.2%, bar 18.2%.",
-   "date": "2026-10-26"
-  },
-  {
-   "tag": "Price",
-   "title": "Martinez salmon switched to fillets at $9.65/lb",
-   "body": "297741 and 298851 bill skin-on salmon fillets (64.6 lb, $623.40) instead of whole fish at $6.95–$8.00/lb. Bluefin back to $17.75/lb. Sysco lychee $180.79 (+16% since August); Roku gin $33.96 with no case discount.",
-   "date": null
-  },
-  {
-   "tag": "Open",
-   "title": "Past due $24,278.98 on 27 invoices",
-   "body": "Martinez has 7 COD invoices open ($13,173.93) with no portal record since 10/19. Allen Brothers chuck flap over-shipped a sixth time (18.84 lb vs 17).",
-   "date": "2026-10-19"
-  },
-  {
-   "tag": "Price",
-   "title": "O4 sales in: food 22.7%, bar 18.5%",
-   "body": "ProductMix 10/19–10/25: $67,634.76 net, up 5.2% on O3. Food $51,804.76, cocktails & liquor $9,422.75, beer $924, wine $2,594.25, sake $2,029, non-alcoholic $561. Wine ran 52.4% after three Maverick cases ($1,359.25). October so far: food 23.5%, bar 17.9%. A $500 gift card sold and is excluded.",
-   "date": "2026-10-19"
-  },
-  {
-   "tag": "Open",
-   "title": "O4 closed – 25 invoices, $14,933.44",
-   "body": "Invoices dated 10/19–10/24, each checked line by line and tied to the printed totals ($15,139.69 with fees and tax). Food $11,774.67, bar $2,921.68, supply $237.09. Last one in: D'Fruta La Vida 531305 (lucuma nieve, $93.00). Closed 10/27 – A1 to O4 are final. Food 22.7%, bar 18.5%. O5 (10/26–11/01) is next.",
-   "date": "2026-10-19"
-  },
-  {
-   "tag": "Billing",
-   "title": "Acorvina owes a $12.32 credit on 2165",
-   "body": "2184 (10/23) taxes the same 12 bottles of pisco at $12.31; 2165 (10/15) charged $24.63. Ask for $12.32 back.",
-   "date": "2026-10-23"
-  },
-  {
-   "tag": "Billing",
-   "title": "Allen Brothers chuck flap 28% over the order",
-   "body": "334752 (10/19): ordered 17.00 lb, shipped 21.80 lb – $57.55 more than ordered. Fifth over-ship in a row. Ask them to ship to the order.",
-   "date": "2026-10-19"
-  },
-  {
-   "tag": "Price",
-   "title": "O4 prices: lychee vodka up, Big Apple produce cheaper",
-   "body": "Haiken lychee vodka now $23.25/bottle net (was $21.75). Martinez green onion half case $21.95 (was $15.99). Split-case sake again at Maverick (Takatenjin $38, Tentaka $30 vs $35/$26.67 by the case). Big Apple is much cheaper on limes ($44.50 vs $72.77), lemons ($36.50 vs $41.55) and sweet potatoes ($32.50 vs $47.90).",
-   "date": null
-  },
-  {
-   "tag": "Open",
-   "title": "Past due $11,478.30 on 14 invoices",
-   "body": "Mostly the four new Martinez COD invoices ($6,678.40, no portal record yet), plus Allen Brothers 331082/333063/334752, Wabash 328841, True World 6530, Seafood Merchants, Regalis 419546 and Southern Glazer's 2483258.",
-   "date": null
-  },
-  {
-   "tag": "Open",
-   "title": "Cosmopolitan removed from the file",
-   "body": "At your request (10/21) all five Cosmopolitan linen invoices (1439277–1442672, $1,161.00 of supply, $1,679.15 with fees and tax) were taken out of every tab. Vendors are now 22; S3–O3 supply spend is lower, food and bar ratios are unchanged.",
-   "date": "2026-10-21"
-  },
-  {
-   "tag": "Open",
-   "title": "True World paid through 6121 – only 6530 open",
-   "body": "Statement 10/02: September card payments cleared everything through 4981 (4577 paid 09/18, 4981 paid 09/25, applied oldest first – matches the $2,255.00 balance). Statement 10/21: 5363 paid 10/05, 5745 paid 10/09, 6121 paid 10/16. Only 6530 ($752.50) is open; 6927 ($1,127.50, 10/20) comes with this week's invoices.",
-   "date": "2026-10-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Big Apple 733921 paid by card 10/08",
-   "body": "Mastercard *0618 receipt: $299.70 on 10/08 for 733921, no surcharge. 734252 ($62.39, due 11/05) is still open.",
-   "date": "2026-10-08"
-  },
-  {
-   "tag": "Open",
-   "title": "Allen Brothers: 3 paid, $889 credit to explain",
-   "body": "Portal: 320652 paid 10/02, 325020 paid 10/09, 328084 paid 10/16. Credit note 327440 (10/05, –$889.03) was used on 10/09 but is not in the workbook – what was it for? Open: 331082 (overdue) and 333063 (due 10/22). Wabash (seafood): 320324 paid 10/02, 325175 paid 10/09; 328841 ($517.65) still open.",
-   "date": "2026-10-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Regalis: 3 paid in October, 413840 in September",
-   "body": "Statement 10/02: 415831, 416594 and 417221 ($980.00) – paid in October (10/31 placeholder). 415831 (PO HW 10367) is the final invoice for delivery ticket 10367, so the ticket row now carries that number. 413840 (09/11, $280) was paid in September (confirmed 10/21, 09/30 placeholder). Still open: 419546 and 421338.",
-   "date": "2026-10-02"
-  },
-  {
-   "tag": "Open",
-   "title": "Sysco paid – $70 credit to explain",
-   "body": "SyscoPay: 10/05 paid 924565162 and 924576301 less credit 924558911 (–$70.00); 10/12 paid 924581578, 924583648, 924586438 and 924594051; 10/19 paid 924612062 ($401.01), an O4 invoice that comes in with this week's batch. Still need the memo for the $70 credit. Every Sysco invoice in the workbook is now paid.",
-   "date": "2026-10-05"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez fully paid – $19,668.45 in October",
-   "body": "Portal: 292254, 292447, 292641 paid 10/05; 292878, 293824, 294095 on 10/12; 294500, 294783, 294903, 295115, 295700 on 10/19 (dates worked out from \"paid N days late\"). Two credits marked used, 292575 (–$383.43) and 293041 (–$18.95), are not in the workbook. 291244 ($1,262.93) and 291553 ($3,189.93) were paid 10/05 too, so every Martinez invoice is now paid.",
-   "date": "2026-10-05"
-  },
-  {
-   "tag": "Billing",
-   "title": "US Foods all paid – 2904639 collected $33.79 less",
-   "body": "ACH 10/06 paid 2337540 ($804.64); ACH 10/20 paid 2714512, 2815939, 2873467 and 2904639 ($1,974.46). Every US Foods invoice is now paid. 2904639 printed $494.31 as a shipping estimate but US Foods took $460.52, so it was adjusted at delivery – ask for the final invoice or credit so the lines can be corrected.",
-   "date": "2026-10-06"
-  },
-  {
-   "tag": "Open",
-   "title": "Alcohol paid in October: 13 invoices, $6,442.62",
-   "body": "From Fintech (10/01–10/21). Newly recorded: Southern Glazer's 05797476 and Lakeshore 478656 (10/02); Maverick 1770105, 1770112 and Southern Glazer's 2464461 (10/08); Maverick INV1772787 (10/15); Lakeshore 504710 (10/16); Maverick INV1774755 (10/21). Still open: Southern Glazer's 2483258 and 2492867, four Maverick invoices from 10/02–10/13, Acorvina 2151 and 2165.",
-   "date": "2026-10-01"
-  },
-  {
-   "tag": "Open",
-   "title": "Acorvina paid through 2115 (Fintech)",
-   "body": "Fintech shows 2049, 2071, 2083 and 2089 paid 10/20 and 2115 paid 10/21 – $1,967.46. The first three were dated 08/31 (\"paid in August\"); they now carry the Fintech date. Still open with Acorvina: 2151 ($358.63, due 11/08) and 2165 ($196.63, due 11/14).",
-   "date": "2026-10-20"
-  },
-  {
-   "tag": "Price",
-   "title": "O3 sales in: food 22.1%, bar 17.9%",
-   "body": "ProductMix 10/12–10/18: $64,306.02 net, up 8.4% on O2. Food $50,948.01, cocktails & liquor $7,279.00, beer $868.00, wine $2,675.00, sake $1,777.01, non-alcoholic $705.00. Non-alcoholic ran 95.3% – $671.48 of sodas and waters bought against $705.00 sold. October so far: food 23.8%, bar 17.6%. The POS now shows cocktails, beer and liquor under one menu; split by group as before.",
-   "date": "2026-10-12"
-  },
-  {
-   "tag": "Open",
-   "title": "O3 closed – 26 invoices, $14,145.97",
-   "body": "Invoices dated 10/12–10/17 (two uploads), all checked line by line and tied to the printed totals ($14,500.75 with fees and tax, after taking Cosmopolitan out). Food $11,254.54, bar $2,390.41, supply $434.16, cleaning $66.86. Closed 10/21 – A1 to O3 are final. O3 sales loaded 10/19: food 22.1%, bar 17.9%. New vendor: Joong Boo Market (furikake, paid at the register).",
-   "date": "2026-10-12"
-  },
-  {
-   "tag": "Billing",
-   "title": "Acorvina 2165: spirits tax ~$12.31 too high",
-   "body": "12 bottles (2.3772 gal) were taxed $24.63 – the same amount Acorvina charges for 24 bottles (4.7544 gal). At the same rate 12 bottles should carry about $12.32. Ask for a credit.",
-   "date": null
-  },
-  {
-   "tag": "Billing",
-   "title": "US Foods $35 under-minimum fee again",
-   "body": "2873467 (10/16) – a two-item order ($66.18: club soda and red leaf) came one day after 2815939 and picked up a $35.00 Pronto under-minimum fee. Third time, after 1911151 and 1958976 ($70 each).",
-   "date": "2026-10-16"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez: 13 COD invoices unpaid, $19,668.45",
-   "body": "Every Martinez invoice since 09/28 (291244–295700) still has no portal evidence and counts as past due. Past due overall as of 10/18: $39,261.47 on 42 invoices. 294903 (10/13) was a second same-day delivery – one $17.95 bonito pack plus $6.50 fuel. Lakeshore 504710 prints last month at $739.30 vs $805.20 of September product in the workbook – $65.90 apart, exactly 2 cases of Sapporo Light.",
-   "date": "2026-09-28"
-  },
-  {
-   "tag": "Billing",
-   "title": "Whole Foods overtaxed the milk bread ~$8.54",
-   "body": "955-58347 (10/12): the usual 11 loaves ($81.29) were taxed $9.76 instead of the 1.50% ($1.22) charged on 09/22 and 09/28. Ask the store for a refund with the receipt. Also: Sysco 924594051 has two glove cases with the same description at $59.49 and $84.75 – check the sizes.",
-   "date": "2026-10-12"
-  },
-  {
-   "tag": "Price",
-   "title": "O3 prices worth noting",
-   "body": "Octopus from Seafood Merchants $8.85/lb vs $9.44 at US Foods; Martinez 21/25 shrimp $60.00 a case vs $70.74 at US Foods; Martinez avocado 48 ct $39.95 (was $49.95). Maverick sake bought by the full case this time (Takatenjin $35.00, Tentaka $26.67). Empanada dough up 9.4% to $83.73. Allen Brothers chuck flap over-shipped again (18.25 lb vs 17) at $11.99; new A5 coulotte at $49.99/lb.",
-   "date": null
-  },
-  {
-   "tag": "Price",
-   "title": "O2 sales in: food 25.4%, bar 9.1%",
-   "body": "ProductMix 10/05–10/11: $59,300.51 net, up 2.2% on O1. Bar is low because almost nothing was bought: no beer and only $324 of spirits after the O1 restock. Non-alcoholic fell to 29.8% from 76.5%. October so far: food 24.8%, bar 17.5%.",
-   "date": "2026-10-05"
-  },
-  {
-   "tag": "Open",
-   "title": "O2 final - 18 invoices, $13,674.60",
-   "body": "Invoices dated 10/05–10/10. The 17 paper invoices tie to the cent; Eataly 0001 (10/10, $131.52) is an app order with no paper invoice, booked as $98.90 crispbread + $32.62 delivery and app charges. Closed 10/13. O2 sales loaded 10/14.",
-   "date": "2026-10-05"
-  },
-  {
-   "tag": "Price",
-   "title": "Eataly by app: 33% on top in fees",
-   "body": "10 boxes of Pergamena crispbread at $9.89 (store price $8.99 on 09/22), plus $32.62 delivery and app charges on $98.90 - $131.52 in all, $41.62 more than buying 10 in store.",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Price",
-   "title": "New vendor: Seafood Merchants scallops $28.95/LB",
-   "body": "Wild USA 10/20 dry scallops on 10/07 (8 LB) and 10/09 (16 LB), $710.80 with fuel. That is $1.04/LB under Wabash ($29.99), billed straight by the pound. Net 14, $8.00 fuel per delivery. There was no Seafood Merchants invoice in O1.",
-   "date": "2026-10-20"
-  },
-  {
-   "tag": "Billing",
-   "title": "Martinez wasabi kizami: 7 bags in a week",
-   "body": "292878 (10/05) billed 4 bags at $46.50 ($186.00) after 3 on 10/03. One pack was billed as 0.1 bag on 10/01, so 7 bags = 70 packs ($325.50). On 10/09 Martinez sold a different kizami per pack (2 at $8.95). Check what actually arrived.",
-   "date": "2026-10-05"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez O2 not paid yet: $6,412.74",
-   "body": "Three COD invoices (292878, 293824, 294095) have no payment record. Bluefin 202.86 LB ($3,600.77 at $17.75), hamachi 87.38 LB and salmon 105.11 LB this week. Salmon is back to $6.55/LB.",
-   "date": null
-  },
-  {
-   "tag": "Price",
-   "title": "Split-case sake costs $32.33 more",
-   "body": "Maverick INV1779532 bought Kanbara, Takatenjin and Tentaka by the bottle at $29.00, $38.00 and $30.00 against $26.67, $35.00 and $26.67 by the full case. Also: Sysco mayo $105.99 (Big Apple $99.50), Wabash snow crab $16.99/LB, Allen Brothers chuck flap down to $12.50.",
-   "date": null
-  },
-  {
-   "tag": "Billing",
-   "title": "Sept alcohol re-sent: $1,468.53 now past due",
-   "body": "Maverick 1770105 and 1770112 and Southern Glazer’s 2464461 (09/09) came in again as Fintech reports. Amounts tie to the workbook, no payment shown, due 10/09.",
-   "date": "2026-09-09"
-  },
-  {
-   "tag": "Open",
-   "title": "New week rule: 09/28–10/04 is O1",
-   "body": "Weeks follow the Kayao calendar. A week that crosses a month end belongs to the month with more of its days, so S5 is gone and 09/28–10/04 is O1; October runs O1–O5 to 11/01. A1 (07/27–08/02) stays in August as the one exception. Old A1–A4 are now A2–A5 (same dates and totals). Older notes use the old labels.",
-   "date": "2026-09-28"
-  },
-  {
-   "tag": "Price",
-   "title": "O1 sales in: food 24.2%, bar 25.6%",
-   "body": "ProductMix 09/28–10/04: $58,007.03 net, the lowest week on file. Bar is high because of the 10/02 Maverick wine and sake restock (wine 59.1%, non-alcoholic 76.5%). The $200 gift card is excluded.",
-   "date": "2026-09-28"
-  },
-  {
-   "tag": "Open",
-   "title": "O1 final - 21 invoices, $14,617.17",
-   "body": "Invoices dated 09/28–10/03, each checked line by line against the photo; all 21 tie to the cent. Confirmed complete 10/11. O1 sales are loaded.",
-   "date": "2026-09-28"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez O1 not paid yet: $6,379.01",
-   "body": "Five COD invoices (291244, 291553, 292254, 292447, 292641) have no payment record, so they count as past due. Send the Martinez portal screenshot and they move to paid.",
-   "date": null
-  },
-  {
-   "tag": "Billing",
-   "title": "Martinez 292447: two hamachi lines",
-   "body": "Hamachi KAIJIN billed twice on one 10/02 invoice - 24.76 LB (ordered column prints the same weight) and 24.91 LB, $720.22. Every other delivery that week was one case. If only one came, $359.02 is a credit.",
-   "date": "2026-10-02"
-  },
-  {
-   "tag": "Billing",
-   "title": "Wasabi kizami now billed by the bag",
-   "body": "New item at $46.50 per bag (10 packs). 10/01 shipped 0.1 bag = $4.65; 10/03 billed 3 bags = $139.50. If 3 packs came, not 30, the line should be $13.95 - a $125.55 credit.",
-   "date": "2026-10-01"
-  },
-  {
-   "tag": "Billing",
-   "title": "Chuck flap over-shipped again (+19%)",
-   "body": "Allen Brothers 325020: ordered 17.00 LB, billed 20.30 LB - $42.87 over the order. Fourth delivery in a row over 17 LB (18.15, 18.70, 18.05, 20.30).",
-   "date": null
-  },
-  {
-   "tag": "Price",
-   "title": "Atlantic salmon up 27% in five days",
-   "body": "Martinez: $5.95/LB (12/14, 09/28), $6.80 (14/16, 10/01), $7.55 (14/16, 10/03).",
-   "date": "2026-12-14"
-  },
-  {
-   "tag": "Price",
-   "title": "Two new vendors",
-   "body": "Big Apple Finer Foods (Net 30, $299.70): mayo $99.50/CS and red onion $17.95, both under Sysco. Supermercado El Guero ($9.77, buns) paid with Visa *7768, not the usual debit *0618.",
-   "date": null
-  },
-  {
-   "tag": "Open",
-   "title": "$1,262.81 was Chef Works, not Allen Brothers",
-   "body": "One payment, not two: Chef Works IN3895199 (09/10), 20 chef coats with logos, $1,262.81 on VISA. Added under Supplies. Allen Brothers now matches your September list at $9,306.97.",
-   "date": "2026-09-10"
-  },
-  {
-   "tag": "Open",
-   "title": "Two missing August bar invoices added",
-   "body": "Maverick INV1766044 ($1,897.27, paid 09/23) and Southern Glazer's 02446180 ($804.57, paid 09/24), both found by checking Fintech's paid list. A4 bar ratio is now 24.4% (was 6.1%); August bar 19.0%.",
-   "date": "2026-09-23"
-  },
-  {
-   "tag": "Open",
-   "title": "Sysco paid up: $3,467.84",
-   "body": "SyscoPay 09/21 paid 924519033, 924529114 and 924537352 ($3,127.92); 09/28 paid 924547236 and 924552015 ($339.92). Nothing owed to Sysco.",
-   "date": "2026-09-21"
-  },
-  {
-   "tag": "Open",
-   "title": "US Foods paid up: $2,438.45",
-   "body": "ACH 09/22 paid the four S3 invoices ($1,271.76); ACH 09/29 paid the three S4 invoices ($1,166.69). Nothing owed to US Foods.",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Open",
-   "title": "Martinez paid up: $12,849.34",
-   "body": "Portal shows all nine S3-S4 invoices paid: six on 09/21 ($6,538.98) and three on 09/28 ($6,310.36). Any hamachi or cilantro dispute now comes back as a credit.",
-   "date": "2026-09-21"
-  },
-  {
-   "tag": "Open",
-   "title": "S3 and S4 are final",
-   "body": "Both confirmed complete on 10/01. S3: 22 invoices, $14,058.19. S4: 21 invoices, $16,090.83. Every week A1-S4 is now in the comparisons.",
-   "date": "2026-10-01"
-  },
-  {
-   "tag": "Open",
-   "title": "S4 ratios: food 26.1%, bar 24.4%",
-   "body": "S4 net sales $61,119.27 (+1.0% on S3). Food rose from 24.8% on bluefin and wagyu; bar is a restock week (S3+S4 together 17.9%). Non-alcoholic still near 70%.",
-   "date": null
-  },
-  {
-   "tag": "Open",
-   "title": "Akiro shirts rung as Open Food again",
-   "body": "$70.00 of shirts in S4 food sales, after $140.00 in S3. Ring merchandise under its own category.",
-   "date": null
-  },
-  {
-   "tag": "Billing",
-   "title": "Hamachi at 32.41 LB five times",
-   "body": "Martinez billed hamachi at exactly 32.41 LB on 09/15, twice on 09/18, 09/21 and 09/25. Weigh the next delivery.",
-   "date": "2026-09-15"
-  },
-  {
-   "tag": "Billing",
-   "title": "$70 of US Foods under-minimum fees on shorted orders",
-   "body": "1911151 (09/22) and 1958976 (09/23) both left out the sodas and both charged $35.00. Both were paid by ACH on 09/29, so ask for a $70.00 credit.",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Price",
-   "title": "Atlantic salmon 16/18 at $7.99/LB",
-   "body": "Martinez 289683 (09/21), 52.85 LB. Atlantic 14/16 was $5.95 on 09/14-09/17: $107.39 more for this case.",
-   "date": "2026-09-21"
-  },
-  {
-   "tag": "Price",
-   "title": "Yam substituted for sweet potato",
-   "body": "Sysco 09/21: sweet potato out of stock, yam sent at $30.95 against $22.75. Mayonnaise still $101.79 at Sysco.",
-   "date": "2026-09-21"
-  },
-  {
-   "tag": "Open",
-   "title": "New vendor: Chicago Beverage Systems",
-   "body": "Beer: 10 cases Asahi at $35.98 and 4 Cusquena at $35.65 on 09/22, charged to Fintech ($523.58).",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Billing",
-   "title": "US Foods shorted 10 cases, still charged $35",
-   "body": "1911151 (09/22): Coke, Diet Coke, Sprite and both Saratoga waters not shipped. The smaller order tripped the $35.00 under-minimum fee. Ask for it back, and check the bar has soda.",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Price",
-   "title": "Lime 150 CT up 22% at US Foods",
-   "body": "$56.57 a case on 09/22 against $46.41 on 09/11. US Foods fuel surcharge also rose to $12.00 from $10.00.",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Price",
-   "title": "Mi Campo tequila back to $108",
-   "body": "$108.00 a case on 09/23 after a $42.00 promo, against $138.00 on 09/03. Toki by the case at $35.60 a bottle against $37.89 loose.",
-   "date": "2026-09-23"
-  },
-  {
-   "tag": "Billing",
-   "title": "Wabash cash discount on 320324",
-   "body": "$21.83 holds only if paid by check, ACH or wire (full price $749.54). Due 09/30. The scallops tie this time: 3 GAL, 24 LB.",
-   "date": "2026-09-30"
-  },
-  {
-   "tag": "Open",
-   "title": "Regalis 416594: new delivery or the final invoice?",
-   "body": "2 tins, $280.00, dated 09/24. Entered as a new delivery beside ticket 10367 (09/18, also 2 tins). If it is the final invoice for that ticket, one row comes out and S4 drops $280.",
-   "date": "2026-09-24"
-  },
-  {
-   "tag": "Price",
-   "title": "Spain bluefin belly at $19.95/LB",
-   "body": "Martinez 290532 (09/24), new item code 1005001024, 82.68 LB. Spain (100+) ran $17.25-$17.75 in September; at $17.75 this is $181.90 less.",
-   "date": "2026-09-24"
-  },
-  {
-   "tag": "Price",
-   "title": "Alejandrina avocado up 28%",
-   "body": "$45.95 a case on 09/24 against $35.95 on 09/09 and $37.95 on 09/03.",
-   "date": "2026-09-24"
-  },
-  {
-   "tag": "Billing",
-   "title": "Allen Brothers cash discount on 320652",
-   "body": "$64.46 holds only if paid by check, ACH or wire (full price $2,213.16). Due 09/29.",
-   "date": "2026-09-29"
-  },
-  {
-   "tag": "Billing",
-   "title": "Martinez 290827: doubled line and struck-out cilantro",
-   "body": "Two identical 4.63 LB hamachi JAPAN lines ($138.80). The micro cilantro line is crossed out by hand but billed ($30.95 by the invoice total). Ask for a credit if it didn't arrive.",
-   "date": null
-  },
-  {
-   "tag": "Price",
-   "title": "New Sancerre is 19% dearer",
-   "body": "Maverick 09/22: Mellot Moussiere at $33.33/BTL against Delaporte at $28.00 in August. Also new: Barker Espresso Martini 1.75 L at $38.50/BTL.",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Price",
-   "title": "Sysco lychee up 7.5%",
-   "body": "$167.89 a case on 09/25 against $156.14 on 08/04.",
-   "date": "2026-09-25"
-  },
-  {
-   "tag": "Billing",
-   "title": "$10 fuel on a one-case Sysco order",
-   "body": "924552015 (09/26) was a single $93.65 case of red miso the day after the 09/25 drop. Add strays to the regular order.",
-   "date": "2026-09-26"
-  },
-  {
-   "tag": "Open",
-   "title": "New vendor: Eataly",
-   "body": "Pergamena di pane, 7 packs at $8.99 retail on 09/22, paid by debit card ($64.80).",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Billing",
-   "title": "Regalis 10367 is a delivery ticket",
-   "body": "$280.00 of caviar on 09/18, entered from the ticket. The final invoice must replace it, not be added again.",
-   "date": "2026-09-18"
-  },
-  {
-   "tag": "Billing",
-   "title": "Martinez credits not in the books",
-   "body": "285339 (-$198.50) and 285998 (-$426.00) were applied by Martinez; no credit memo on file.",
-   "date": null
-  },
-  {
-   "tag": "Price",
-   "title": "Mexican bluefin up to $19.95/LB",
-   "body": "New SKU: $19.50 on 09/16, $19.95 on 09/19. Spain (100+) runs $17.25-$17.75.",
-   "date": "2026-09-16"
-  },
-  {
-   "tag": "Open",
-   "title": "S3 sales down 10% on S2",
-   "body": "$60,520.99 net for 09/14-09/20 against $67,240.32 in S2, the lowest week on file. Food sales fell $6,044.88.",
-   "date": "2026-09-14"
-  },
-  {
-   "tag": "Billing",
-   "title": "T-shirt rung as Open Food",
-   "body": "An \"Akiro T Shirt\" ($140.00) was rung as Open Food in S3, so it counts as food sales. Ring merchandise separately.",
-   "date": null
-  },
-  {
-   "tag": "Price",
-   "title": "Wabash snow crab up 22%",
-   "body": "$16.50/LB on 09/15, up from $13.50 on 08/10 and 09/02. $90.00 more on a 30 LB case.",
-   "date": "2026-09-15"
-  },
-  {
-   "tag": "Billing",
-   "title": "US Foods $35 under-minimum fee",
-   "body": "1741622 (09/17): a single $38.50 stabilizer with $45.00 of fees. Add small items to a regular order.",
-   "date": "2026-09-17"
-  },
-  {
-   "tag": "Price",
-   "title": "Babich Sauvignon Blanc up 36%",
-   "body": "$11.00 a bottle all August, $15.00 on 09/01 (Maverick).",
-   "date": "2026-09-01"
-  },
-  {
-   "tag": "Price",
-   "title": "High West bourbon: buy by the case",
-   "body": "$27.04 for a single bottle on 08/12, $20.00 a bottle by the case on 08/19.",
-   "date": "2026-08-12"
-  },
-  {
-   "tag": "Price",
-   "title": "Mi Campo tequila keeps moving",
-   "body": "$120, then $108, then $138 a case across August and early September.",
-   "date": null
-  },
-  {
-   "tag": "Price",
-   "title": "Takatenjin sake billed high once",
-   "body": "$38.00 on 08/20 against $35.00 on every other invoice.",
-   "date": "2026-08-20"
-  },
-  {
-   "tag": "Billing",
-   "title": "Southern Glazer's adjustments",
-   "body": "$138.55 of \"Summary Level Adjustments\" across three August invoices, none explained.",
-   "date": null
-  },
-  {
-   "tag": "Billing",
-   "title": "Scallop overbilling at Wabash",
-   "body": "About $479 across 294239 and 313375, both paid in full. Needs a credit, not a short payment.",
-   "date": null
-  },
-  {
-   "tag": "Open",
-   "title": "Allen Brothers 305599 and 305660",
-   "body": "Portals show paid 09/04. Waiting on whether to count them as August.",
-   "date": "2026-09-04"
-  },
-  {
-   "tag": "Open",
-   "title": "Regalis August invoices paid",
-   "body": "Owner confirmed 10/01 that all four August Regalis invoices ($1,680.00) and both August El Condor invoices ($386.86) were paid in September. Exact days not given; entered as 09/30.",
-   "date": "2026-10-01"
-  },
-  {
-   "tag": "Price",
-   "title": "Sysco beef femur bones up",
-   "body": "$7.799/LB on 09/14, up from $7.659 in August.",
-   "date": "2026-09-14"
-  },
-  {
-   "tag": "Open",
-   "title": "Orange juice: bar or kitchen?",
-   "body": "Sysco 4/1 GAL orange juice ($64.98) is counted as a bar mixer. Move it to Food if the kitchen uses it.",
-   "date": null
-  },
-  {
-   "tag": "Price",
-   "title": "Bluefin back up to $17.75/LB",
-   "body": "95.7 LB on 09/15, after $17.25 on 09/11.",
-   "date": "2026-09-15"
-  },
-  {
-   "tag": "Open",
-   "title": "Nori: 25 cases since 08/06",
-   "body": "Nine True World orders, $9,375.00, price never moves (latest 09/22). Count the nori before the next order.",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Billing",
-   "title": "Wabash cash discount on 316251",
-   "body": "$33.08 holds only if paid by check, ACH or wire (full price $1,135.83). Due 09/22.",
-   "date": "2026-09-22"
-  },
-  {
-   "tag": "Price",
-   "title": "Sake bought by the bottle again",
-   "body": "Kanbara at $30.00 and Tentaka at $31.00 per bottle on 09/16, against $26.67 by the case on 09/09.",
-   "date": "2026-09-16"
-  },
-  {
-   "tag": "Open",
-   "title": "New vendor: D'Fruta La Vida",
-   "body": "Lucuma nieve $65.00 plus $28.00 delivery on 09/17, due on receipt.",
-   "date": "2026-09-17"
+ "credits": [
+  {
+   "date": null,
+   "vendor": "Martinez",
+   "number": "285339",
+   "invoice": "",
+   "amount": 198.5,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "Applied by Martinez on the account (seen in September); no credit memo on file, so the date and the reason are not known."
+  },
+  {
+   "date": null,
+   "vendor": "Martinez",
+   "number": "285998",
+   "invoice": "",
+   "amount": 426.0,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "Applied by Martinez on the account (seen in September); no credit memo on file, so the date and the reason are not known."
+  },
+  {
+   "date": null,
+   "vendor": "Sysco",
+   "number": "924558911",
+   "invoice": "",
+   "amount": 70.0,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": "2026-10-05",
+   "note": "Taken off SyscoPay payment 261005-uIVnULQD on 10/05/2026 (924565162 + 924576301 = $1,868.16 less $70.00 = $1,798.16 paid). Credit memo never received - reason not known."
+  },
+  {
+   "date": "2026-10-05",
+   "vendor": "Allen Brothers",
+   "number": "327440",
+   "invoice": "",
+   "amount": 889.03,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": "2026-10-09",
+   "note": "Credit note dated 10/05/2026 on the Allen Brothers portal, used on 10/09/2026. Not in the workbook - what it was for is not known."
+  },
+  {
+   "date": "2026-10-17",
+   "vendor": "US Foods",
+   "number": "(no credit number)",
+   "invoice": "2904639",
+   "amount": 33.79,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": "2026-10-20",
+   "note": "Invoice 2904639 printed $494.31 as a shipping estimate; US Foods collected $460.52 by ACH on 10/20/2026 (ref 23584319-ACH1020). No credit document or final invoice received - the workbook still shows $494.31."
+  },
+  {
+   "date": null,
+   "vendor": "Sysco",
+   "number": "924639234",
+   "invoice": "924638037",
+   "amount": 5.39,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": "2026-10-30",
+   "note": "Taken off SyscoPay payment 261030-wgc6Sera on 10/30/2026: $737.79 less $5.39 = $732.40 paid. Credit memo not received."
+  },
+  {
+   "date": "2026-12-11",
+   "vendor": "Sysco",
+   "number": "924746097",
+   "invoice": "924741710",
+   "amount": 315.14,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": "2026-12-14",
+   "note": "Credit memo 12/11/2026: WHOLE INVOICE REFUSED - invoice 924741710 of 12/09/2026 (rice, soda, water, $325.14) was refused at delivery and credited $315.14; the $10.00 fuel surcharge was not credited. Taken off SyscoPay payment 261214-VdTpsgNY on 12/14/2026. Both documents are in the workbook (received 12/16/2026)."
+  },
+  {
+   "date": "2026-11-13",
+   "vendor": "Martinez",
+   "number": "302464",
+   "invoice": "",
+   "amount": 46.59,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "On the Martinez portal 11/18/2026 as a credit dated 11/13/2026, status 'Available' (not applied yet). Not seen on the 12/02 or 12/15 portal screens. Credit memo never received. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
+  },
+  {
+   "date": "2026-09-22",
+   "vendor": "US Foods",
+   "number": "",
+   "invoice": "1911151",
+   "amount": 35.0,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "US Foods left out the sodas and waters (10 cases) and the smaller order was charged the $35.00 under-minimum fee. Paid by ACH 09/29/2026 - ask for the fee back. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
+  },
+  {
+   "date": "2026-09-23",
+   "vendor": "US Foods",
+   "number": "",
+   "invoice": "1958976",
+   "amount": 35.0,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "Sodas left out again and the $35.00 under-minimum fee charged. Paid by ACH 09/29/2026 - ask for the fee back. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
+  },
+  {
+   "date": "2026-09-25",
+   "vendor": "Martinez",
+   "number": "",
+   "invoice": "290827",
+   "amount": 30.95,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "Micro cilantro line is crossed out by hand on the invoice but was billed ($30.95). Ask for a credit if it did not arrive. The same invoice has two identical 4.63 LB hamachi lines - check that both came. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
+  },
+  {
+   "date": "2026-10-02",
+   "vendor": "Martinez",
+   "number": "",
+   "invoice": "292447",
+   "amount": 359.02,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "Hamachi KAIJIN billed twice on one invoice (24.76 LB and 24.91 LB, $720.22); every other delivery that week was one case. If only one came, $359.02 is a credit. To confirm with the kitchen first. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
+  },
+  {
+   "date": "2026-10-03",
+   "vendor": "Martinez",
+   "number": "",
+   "invoice": "(10/03 invoice)",
+   "amount": 125.55,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "Wasabi kizami billed 3 bags (10 packs each) = $139.50. If 3 packs came, not 30, the line should be $13.95 - a $125.55 credit. To confirm with the kitchen first. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
+  },
+  {
+   "date": "2026-10-12",
+   "vendor": "Whole Foods",
+   "number": "",
+   "invoice": "955-58347",
+   "amount": 8.54,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "11 loaves of milk bread ($81.29) taxed $9.76 instead of the usual 1.50% ($1.22). Ask the store for a refund with the receipt. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
+  },
+  {
+   "date": "2026-10-15",
+   "vendor": "Acorvina",
+   "number": "",
+   "invoice": "2165",
+   "amount": 12.32,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "12 bottles of pisco taxed $24.63 - the amount Acorvina charges for 24 bottles; every later invoice taxes 12 bottles at $12.31. Ask for $12.32 back. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
+  },
+  {
+   "date": "2026-09-09",
+   "vendor": "Allen Brothers",
+   "number": "",
+   "invoice": "294239 + 313375 (Wabash)",
+   "amount": 479.0,
+   "status": "processed",
+   "stage": "Applied by the vendor",
+   "processed": null,
+   "note": "Scallop overbilling at Wabash, ABOUT $479 across the two invoices (both paid in full). Approximate amount - needs a credit, not a short payment. | MARKED PROCESSED on the owner's instruction 12/16/2026 ('mark all credits as processed') - no credit memo or payment screen on file, so the processed date is not known."
   }
  ],
  "checks": {
@@ -13363,7 +12642,7 @@ window.AKIRO_DATA = {
    "invoice": "427436",
    "amount": 140.0,
    "date": "2026-11-30",
-   "key": 202611,
+   "key": 202612,
    "method": "ACH",
    "billedMonth": "November"
   },
@@ -13440,6 +12719,15 @@ window.AKIRO_DATA = {
    "billedMonth": "December"
   },
   {
+   "vendor": "Chicago Beverage Systems",
+   "invoice": "101198852",
+   "amount": 560.61,
+   "date": "2026-12-02",
+   "key": 202612,
+   "method": "Fintech",
+   "billedMonth": "December"
+  },
+  {
    "vendor": "Seafood Merchants",
    "invoice": "603104",
    "amount": 324.35,
@@ -13476,6 +12764,15 @@ window.AKIRO_DATA = {
    "billedMonth": "December"
   },
   {
+   "vendor": "Regalis",
+   "invoice": "428430",
+   "amount": 420.0,
+   "date": "2026-12-03",
+   "key": 202612,
+   "method": "ACH",
+   "billedMonth": "November"
+  },
+  {
    "vendor": "D'Fruta La Vida",
    "invoice": "531320",
    "amount": 93.0,
@@ -13483,6 +12780,159 @@ window.AKIRO_DATA = {
    "key": 202612,
    "method": "Paid on arrival",
    "billedMonth": "December"
+  },
+  {
+   "vendor": "Lakeshore Beverage",
+   "invoice": "593842",
+   "amount": 276.14,
+   "date": "2026-12-04",
+   "key": 202612,
+   "method": "Fintech",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Martinez",
+   "invoice": "304761",
+   "amount": 1633.52,
+   "date": "2026-12-07",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "November"
+  },
+  {
+   "vendor": "Martinez",
+   "invoice": "305347",
+   "amount": 3341.97,
+   "date": "2026-12-07",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Martinez",
+   "invoice": "305686",
+   "amount": 106.4,
+   "date": "2026-12-07",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Sysco",
+   "invoice": "924736519",
+   "amount": 548.51,
+   "date": "2026-12-07",
+   "key": 202612,
+   "method": "ACH (SyscoPay)",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "True World",
+   "invoice": "9129",
+   "amount": 752.5,
+   "date": "2026-12-07",
+   "key": 202612,
+   "method": "Credit card",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "True World",
+   "invoice": "9433",
+   "amount": 152.5,
+   "date": "2026-12-07",
+   "key": 202612,
+   "method": "Credit card",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Allen Brothers",
+   "invoice": "354292",
+   "amount": 235.83,
+   "date": "2026-12-08",
+   "key": 202612,
+   "method": "Allen Brothers portal",
+   "billedMonth": "November"
+  },
+  {
+   "vendor": "Allen Brothers",
+   "invoice": "355229",
+   "amount": 1325.96,
+   "date": "2026-12-08",
+   "key": 202612,
+   "method": "Allen Brothers portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Allen Brothers",
+   "invoice": "355605",
+   "amount": 260.18,
+   "date": "2026-12-08",
+   "key": 202612,
+   "method": "Allen Brothers portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Maverick",
+   "invoice": "INV1791275",
+   "amount": 1239.84,
+   "date": "2026-12-09",
+   "key": 202612,
+   "method": "Fintech",
+   "billedMonth": "November"
+  },
+  {
+   "vendor": "Maverick",
+   "invoice": "INV1791276",
+   "amount": 332.5,
+   "date": "2026-12-09",
+   "key": 202612,
+   "method": "Fintech",
+   "billedMonth": "November"
+  },
+  {
+   "vendor": "Regalis",
+   "invoice": "430108",
+   "amount": 280.0,
+   "date": "2026-12-10",
+   "key": 202612,
+   "method": "ACH",
+   "billedMonth": "November"
+  },
+  {
+   "vendor": "Southern Glazer's",
+   "invoice": "2550988",
+   "amount": 704.0,
+   "date": "2026-12-10",
+   "key": 202612,
+   "method": "Fintech",
+   "billedMonth": "November"
+  },
+  {
+   "vendor": "Acorvina",
+   "invoice": "2231",
+   "amount": 184.31,
+   "date": "2026-12-11",
+   "key": 202612,
+   "method": "Fintech",
+   "billedMonth": "November"
+  },
+  {
+   "vendor": "Lakeshore Beverage",
+   "invoice": "105620",
+   "amount": 453.56,
+   "date": "2026-12-11",
+   "key": 202612,
+   "method": "Fintech",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Maverick",
+   "invoice": "INV1792989",
+   "amount": 294.98,
+   "date": "2026-12-11",
+   "key": 202612,
+   "method": "Fintech",
+   "billedMonth": "November"
   },
   {
    "vendor": "H Mart",
@@ -13512,6 +12962,177 @@ window.AKIRO_DATA = {
    "billedMonth": "December"
   },
   {
+   "vendor": "Martinez",
+   "invoice": "306192",
+   "amount": 1423.04,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Martinez",
+   "invoice": "306589",
+   "amount": 926.38,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Martinez",
+   "invoice": "306863",
+   "amount": 3684.98,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Martinez",
+   "invoice": "307069",
+   "amount": 107.3,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Martinez",
+   "invoice": "307400",
+   "amount": 583.91,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Martinez",
+   "invoice": "308039",
+   "amount": 569.99,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "Martinez portal",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Sysco",
+   "invoice": "124C0476Z",
+   "amount": 41.72,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "ACH (SyscoPay)",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Sysco",
+   "invoice": "924741710",
+   "amount": 325.14,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "ACH (SyscoPay)",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Sysco",
+   "invoice": "924744041",
+   "amount": 325.14,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "ACH (SyscoPay)",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Sysco",
+   "invoice": "924746097",
+   "amount": -315.14,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "ACH (SyscoPay)",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Sysco",
+   "invoice": "924750998",
+   "amount": 115.98,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "ACH (SyscoPay)",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Sysco",
+   "invoice": "924753993",
+   "amount": 1043.61,
+   "date": "2026-12-14",
+   "key": 202612,
+   "method": "ACH (SyscoPay)",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Regalis",
+   "invoice": "430726",
+   "amount": 420.0,
+   "date": "2026-12-15",
+   "key": 202612,
+   "method": "ACH",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "US Foods",
+   "invoice": "1566949",
+   "amount": 1268.51,
+   "date": "2026-12-15",
+   "key": 202612,
+   "method": "ACH",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "US Foods",
+   "invoice": "1702660",
+   "amount": 648.19,
+   "date": "2026-12-15",
+   "key": 202612,
+   "method": "ACH",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "US Foods",
+   "invoice": "1923067",
+   "amount": 356.87,
+   "date": "2026-12-15",
+   "key": 202612,
+   "method": "ACH",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "US Foods",
+   "invoice": "1973167",
+   "amount": 418.76,
+   "date": "2026-12-15",
+   "key": 202612,
+   "method": "ACH",
+   "billedMonth": "December"
+  },
+  {
+   "vendor": "Seafood Merchants",
+   "invoice": "604629",
+   "amount": 324.35,
+   "date": "2026-12-16",
+   "key": 202612,
+   "method": "Cash application",
+   "billedMonth": "November"
+  },
+  {
+   "vendor": "Seafood Merchants",
+   "invoice": "605023",
+   "amount": 555.95,
+   "date": "2026-12-16",
+   "key": 202612,
+   "method": "Cash application",
+   "billedMonth": "November"
+  },
+  {
    "vendor": "Allen Brothers",
    "invoice": "328841 (Wabash)",
    "amount": 517.65,
@@ -13519,6 +13140,15 @@ window.AKIRO_DATA = {
    "key": 0,
    "method": "Owner instruction",
    "billedMonth": "October"
+  },
+  {
+   "vendor": "Allen Brothers",
+   "invoice": "357434 (Wabash)",
+   "amount": 464.27,
+   "date": null,
+   "key": 202612,
+   "method": "Per Daniel",
+   "billedMonth": "December"
   },
   {
    "vendor": "Regalis",
@@ -13636,7 +13266,7 @@ window.AKIRO_DATA = {
   const past = OPEN.filter(x => x.bucket === "past");
   $("#tab-owed").textContent = past.length || "";
   $("#tab-owed").setAttribute("aria-label", past.length + " past due");
-  $("#tab-watch").textContent = D.watch.length || "";
+  $("#tab-credits").textContent = (D.credits || []).filter(c => c.status === "pending").length || "";
   const HEALTH = D.checks || { ok: true, problems: [] };
   $("#health").textContent = HEALTH.ok ? "Checks: all OK" : `Checks: ${HEALTH.problems.length} problem${HEALTH.problems.length === 1 ? "" : "s"}`;
   $("#health").classList.toggle("ok", HEALTH.ok);
@@ -13952,7 +13582,7 @@ window.AKIRO_DATA = {
     const oth = D.invoices.filter(x => x.chargedTo);
     const backTot = sum(oth.map(x => x.paidBack || 0)), othTot = sum(oth.map(x => x.otherAmount));
     $("#other-note").textContent = oth.length ? "Charged to other restaurants on " + (D.location || "") + "'s bills: " + oth.map(x => `${x.vendor} ${x.number} ${money2(x.otherAmount)} → ${x.chargedTo}${(x.paidBack || 0) >= x.otherAmount - 0.005 ? " (paid back)" : (x.paidBack ? ` (${money2(x.paidBack)} paid back)` : "")}`).join("; ") + `. They still owe us ${money2(othTot - backTot)}` + (backTot ? ` (${money2(backTot)} of ${money2(othTot)} paid back)` : "") + ". Not in purchases or ratios." : "";
-    $("#cash-note").textContent = (D.cash && D.cash.length) ? "Cash paid without an invoice (not in purchases or ratios): " + D.cash.map(c => `${money2(c.amount)} ${c.vendor} (${c.month})`).join("; ") + "." : "";
+    $("#cash-note").textContent = (D.cash && D.cash.length) ? "Paid without an invoice on file (not in purchases or ratios): " + D.cash.map(c => `${money2(c.amount)} ${c.vendor} (${c.month})`).join("; ") + "." : "";
   }
 
   /* =========================================================
@@ -14098,7 +13728,7 @@ window.AKIRO_DATA = {
     const data = Object.values(byVendor).sort((a, b) => b.total - a.total);
     const cols = [{ key: "vendor", label: "Vendor" }]
       .concat(billed.map(n => ({ key: n, label: n + " invoices", r: 1, html: x => x[n] ? money2(x[n]) : '<span class="muted">–</span>' })))
-      .concat(hasCash ? [{ key: "cash", label: "Cash, no invoice", r: 1, html: x => x.cash ? money2(x.cash) : '<span class="muted">–</span>' }] : [])
+      .concat(hasCash ? [{ key: "cash", label: "Paid, no invoice on file", r: 1, html: x => x.cash ? money2(x.cash) : '<span class="muted">–</span>' }] : [])
       .concat([{ key: "n", label: "Invoices", r: 1, html: x => x.n || '<span class="muted">–</span>' }, { key: "total", label: "Total paid", r: 1, html: x => money2(x.total) }]);
     table($("#paid-table"), cols, data, {
       sortKey: "total", sortDir: -1, empty: "No payments in this month.",
@@ -14107,27 +13737,52 @@ window.AKIRO_DATA = {
     });
   }
 
-  const watchState = { tag: "all" };
-  function renderWatch() {
-    const groups = [["Open", "Open questions", "var(--indigo)"], ["Billing", "Billing issues", "var(--stamp)"], ["Price", "Price changes", "var(--amber)"], ["Resolved", "Resolved", "var(--mist)"]];
-    const known = new Set(groups.map(g => g[0]));
-    const other = [...new Set(D.watch.map(w => w.tag).filter(t => !known.has(t)))].map(t => [t, t, "var(--stone)"]);
-    const all = groups.concat(other);
-    const byDate = a => a.slice().sort((x, y) => (y.date || "") < (x.date || "") ? -1 : (y.date || "") > (x.date || "") ? 1 : 0);
-    const chips = $("#watch-chips");
-    chips.innerHTML = [["all", "All", D.watch.length]].concat(all.map(([k, l]) => [k, l, D.watch.filter(w => w.tag === k).length])).filter(c => c[2])
-      .map(([k, l, n]) => `<button type="button" data-t="${k}" aria-pressed="${watchState.tag === k}">${l}<span class="c">${n}</span></button>`).join("");
-    $$("button", chips).forEach(b => b.addEventListener("click", () => { watchState.tag = b.dataset.t; renderWatch(); }));
-    $("#watch-list").innerHTML = all.filter(([k]) => watchState.tag === "all" || watchState.tag === k).map(([k, l, c]) => {
-      const items = byDate(D.watch.filter(w => w.tag === k)); if (!items.length) return "";
-      return `<div class="watch-group"><h2><span class="dot" style="background:${c}"></span>${l} <span class="pill soft">${items.length}</span></h2><div class="watch-grid">${items.map(w => `<div class="w" data-tag="${k}"><div class="t">${esc(w.title)}</div>${w.date ? `<div class="muted" style="font-size:12.5px">${md(w.date)}/${w.date.slice(0, 4)}</div>` : ""}<p>${esc(w.body)}</p></div>`).join("")}</div></div>`;
-    }).join("") || '<p class="hint">Nothing on the watch list.</p>';
+  const crState = { status: "all", vendor: "", open: new Set(), wired: false };
+  function renderCredits() {
+    const all = D.credits || [];
+    const fmtD = s => s ? md(s) + "/" + s.slice(0, 4) : '<span class="muted">not known</span>';
+    const pend = all.filter(c => c.status === "pending"), proc = all.filter(c => c.status === "processed");
+    const issued = pend.filter(c => /issued/i.test(c.stage)), ask = pend.filter(c => !/issued/i.test(c.stage));
+    $("#cr-kpis").innerHTML =
+      `<div class="kpi"><div class="l">Processed</div><div class="v num">${money2(sum(proc.map(c => c.amount)))}</div><div class="n">${proc.length} credits already taken off payments</div></div>` +
+      `<div class="kpi ${pend.length ? "alert" : ""}"><div class="l">Pending</div><div class="v num">${money2(sum(pend.map(c => c.amount)))}</div><div class="n">${pend.length} credits not received yet</div></div>` +
+      `<div class="kpi"><div class="l">Issued, waiting to be applied</div><div class="v num">${money2(sum(issued.map(c => c.amount)))}</div><div class="n">${issued.length} on the vendor's account</div></div>` +
+      `<div class="kpi"><div class="l">To ask the vendor</div><div class="v num">${money2(sum(ask.map(c => c.amount)))}</div><div class="n">${ask.length} possible credits, not requested yet</div></div>`;
+    const sel = $("#cr-vendor");
+    if (!crState.wired) {
+      sel.innerHTML = '<option value="">All vendors</option>' + [...new Set(all.map(c => c.vendor))].sort().map(v => `<option>${esc(v)}</option>`).join("");
+      sel.addEventListener("change", () => { crState.vendor = sel.value; renderCredits(); });
+      $("#cr-csv").addEventListener("click", () => csv("credits.csv",
+        [["Credit date", c => c.date || ""], ["Vendor", c => c.vendor], ["Credit #", c => c.number], ["For invoice", c => c.invoice], ["Amount", c => c.amount.toFixed(2)], ["Status", c => c.status], ["Stage", c => c.stage], ["Processed on", c => c.processed || ""], ["What happened", c => c.note]],
+        rowsNow()));
+      crState.wired = true;
+    }
+    function rowsNow() { return all.filter(c => (crState.status === "all" || c.status === crState.status) && (!crState.vendor || c.vendor === crState.vendor)); }
+    const chips = $("#cr-chips");
+    chips.innerHTML = [["all", "All", all.length], ["pending", "Pending", pend.length], ["processed", "Processed", proc.length]]
+      .map(([k, l, n]) => `<button type="button" data-t="${k}" aria-pressed="${crState.status === k}">${l}<span class="c">${n}</span></button>`).join("");
+    $$("button", chips).forEach(b => b.addEventListener("click", () => { crState.status = b.dataset.t; renderCredits(); }));
+    const data = rowsNow();
+    table($("#cr-table"), [
+      { key: "date", label: "Credit date", sort: c => c.date || c.processed || "", html: c => fmtD(c.date) },
+      { key: "vendor", label: "Vendor" },
+      { key: "number", label: "Credit #", html: c => c.number ? esc(c.number) : '<span class="muted">–</span>' },
+      { key: "invoice", label: "For invoice", html: c => c.invoice ? esc(c.invoice) : '<span class="muted">–</span>' },
+      { key: "amount", label: "Amount", r: 1, html: c => money2(c.amount) },
+      { key: "status", label: "Status", html: c => `<span class="cr-st ${c.status}">${c.status === "processed" ? "Processed" : "Pending"}</span><div class="cr-stage">${esc(c.stage)}</div>` },
+      { key: "processed", label: "Processed on", sort: c => c.processed || "", html: c => c.status === "processed" ? fmtD(c.processed) : '<span class="muted">–</span>' },
+    ], data, {
+      sortKey: "date", sortDir: -1, empty: "No credits match these filters.",
+      foot: d => `<td colspan="4">Total (${d.length})</td><td class="r num">${money2(sum(d.map(c => c.amount)))}</td><td colspan="2"></td>`,
+      expand: c => `<div class="cr-note">${esc(c.note)}</div>`, expanded: crState.open,
+      onRow: (c, redraw) => { crState.open.has(c) ? crState.open.delete(c) : crState.open.add(c); redraw(); },
+    });
   }
 
   /* =========================================================
      ROUTER
      ========================================================= */
-  const VIEWS = { overview: renderOverview, weeks: renderWeeks, owed: renderOwed, invoices: renderInvoices, vendors: renderVendors, watch: renderWatch };
+  const VIEWS = { overview: renderOverview, weeks: renderWeeks, owed: renderOwed, invoices: renderInvoices, vendors: renderVendors, credits: renderCredits };
   const done = new Set();
   let current = null;
   // Navigation is handled in JS (not by the browser following "#" links), so tabs also work
